@@ -1,0 +1,64 @@
+\filbreak
+\section{The random-order model and basic properties}\label{sec:model}
+
+An instance \(I\) consists of \(n\ge1\) labeled items of real sizes
+\(x_i\in(0,1]\). Labels are distinct even when sizes coincide. Each bin
+has unit capacity. The total volume \(V=\sum_i x_i\) is at most
+\(k=\OPT(I)\), the minimum number of bins needed to pack the items.
+Any optimal packing of \(I\) used as a reference is fixed before the
+shuffle.
+
+After the adversary fixes \(I\), a uniformly random permutation
+\(\sigma\) of its labels determines the order: item \(\sigma(j)\)
+arrives at position \(j\). BF places each arrival in the
+fullest bin that can hold it, breaking ties in favor of the earliest
+bin opened. An exact fit is feasible. If no bin is feasible, BF opens
+a new one. Starting from empty, it uses \(B=B(I,\sigma)\) bins in all.
+
+When we follow part of a run, we retain the loads at its start.
+Even an intervening item that opens no bin can affect later decisions:
+in the order \(0.60,0.20,0.40\) the last item opens a bin, whereas in
+the subsequence \(0.60,0.40\) it completes the first bin.
+
+\begin{lemma}\label{lem:separation}
+When BF opens a bin, its load and that of any bin already present sum
+to more than one. This inequality persists as the loads increase.
+\end{lemma}
+\begin{proof}
+If the opening item has size \(x\), an earlier bin of load at most
+\(1-x\) would have been feasible.
+\end{proof}
+
+Thus, in a run from empty, at most one bin has load at most one half
+at any given time. When we allow an arbitrary initial packing, the
+lemma gives no such comparison between two initial bins.
+For any interval of an ordinary BF run in which volume \(v\) arrives,
+the number of new bins is at most \(1+2v\): all but at most one of
+them end the interval more than half full, using only items in the
+interval. We will use this estimate even for intervals selected after
+seeing the entire run.
+
+\begin{lemma}\label{lem:projection}
+A fixed set of \(r\) labels appears in uniform relative order. Given
+the positions and identities of any fixed set of other labels, the
+remaining positions contain a uniform permutation of the remaining
+labels. If the labels are partitioned into types, their type word is
+uniform among words of the prescribed composition.
+\end{lemma}
+\begin{proof}
+Choose the \(r\) positions and permute the other labels. Each relative
+order has \(\binom nr(n-r)!=n!/r!\) extensions. Fixing
+the contents of specified positions leaves the same counting argument
+on their complement. For type counts \(n_1,\ldots,n_s\), each admissible
+word has \(\prod_{i=1}^s n_i!\) labelings.
+\end{proof}
+
+We call the instances of optimum \(k\) the \(k\)th layer. Every positive
+layer is nonempty (take \(k\) unit items), and the interval bound on the
+whole run makes the suprema in~\eqref{eq:layers} finite. An upper bound
+on \(\E_\sigma B/k\) that depends only on \(k\) passes to \(\Up_k\).
+Instances at arbitrarily large optima with expected ratios above a
+common level \(a\) imply only \(\rho_\infty\ge a\). For the strict inequality
+in Theorem~\ref{thm:lower} we obtain a limiting ratio strictly above
+\(7/6\) along one such sequence. We do not assume that any supremum is attained, or that
+\((\Up_k)\) is monotone or convergent.

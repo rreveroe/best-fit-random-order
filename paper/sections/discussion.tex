@@ -1,0 +1,49 @@
+\section{Discussion}\label{sec:discussion}
+
+The two-bin family and the finite threshold localize the absolute
+question. By~\eqref{eq:layers} and Theorem~\ref{thm:threshold},
+\[
+ \sup_{k\ge\ThresholdOpt}\Up_k\le\ThresholdRatio<\frac32=\Up_2,
+ \qquad R=\max_{1\le k\le\LastOpenOpt}\Up_k .
+\]
+The maximum here is over finitely many layer suprema. It does not
+assert that any instance attains one of them. The two lists in
+Table~\ref{tab:decks} compare scores, not instances at different
+optima. In particular the argument does not locate the first layer
+from which the bound holds. The example of Nikoleit
+et al.~\cite{NANR} suggests the following conjecture.
+
+\begin{conjecture}\label{conj:absolute}
+The absolute random-order ratio of Best Fit is \(R=3/2\).
+\end{conjecture}
+
+A counterexample would have an optimum \(k\) with \(3\le k\le\LastOpenOpt\).
+This leaves finitely many optima but still infinitely many possible
+instances at each one. Even at six optimal bins the difference between
+our argument and the conjecture is substantial. The deterministic bound
+allows ten bins, and our proof controls how often that tenth bin opens.
+To prove a mean of at most nine one would need, for every such instance,
+\[
+ \Pr(B=10)\le \E[(9-B)_+].
+\]
+Indeed the two sides are the expected excess and the expected saving
+relative to nine. An upper bound on the probability on the left alone
+does not account for the savings on the right.
+
+A different issue is whether the worst expected ratios stabilize:
+\emph{does the sequence \((\Up_k)_{k\ge1}\) converge?} Theorem~\ref{thm:lower}
+gives a limit for one family with optima \(1792m\). It does not imply
+that even the corresponding suprema \(\Up_{1792m}\) converge. Taking
+copies of an instance close to a layer supremum gives BF opportunities
+to match across copies. Conversely, splitting a large instance into
+blocks leaves each block with an inherited packing. Our upper bound
+compares the cost of continuing from that packing with a restricted
+offline cost, not with the worst expected ratio at a smaller optimum.
+
+Finally, the bounds \(7/6<\rho_\infty\le4/3\) leave room on both sides.
+The cost coefficient \(13/10\) in the warm-start estimate is already
+below \(4/3\). Improving that coefficient alone would still leave the
+volume term unchanged when the cut is late. A sharper upper bound
+would need to exploit more than the guaranteed load of the prefix in
+that case. For the lower bound, it remains unclear how much worse a
+composition can be than the one in Theorem~\ref{thm:lower}.

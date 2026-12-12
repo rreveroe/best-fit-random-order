@@ -1,0 +1,265 @@
+\section{Price cuts and prefix maxima}\label{sec:prices}
+
+In the example of Section~\ref{sec:intro} the expected ratio approaches
+\(3/2\) with just two optimal bins. Theorem~\ref{thm:upper} rules this out
+for large optima. Its explicit upper bound, however, falls below
+\(3k/2\) only when \(8000k^{-1/10}<1/6\), that is, for \(k>48000^{10}\).
+In the range where a single opening matters we need a different cut.
+Rather than charge an entire block as an error, we track the bin
+receiving one particular item. This gives a constant additive error.
+\begin{proposition}\label{prop:constant-error}
+For every instance of optimum \(k\),
+\[
+ \E B\le \frac32 k+\frac74.
+\]
+\end{proposition}
+This suffices for the absolute bound in Section~\ref{sec:absolute} when
+\(k\ge15\). It cannot by itself give a ratio below \(3/2\). We retain a
+version that also credits any shortfall in the total price of the items.
+
+\subsection{The price of the last low placement}
+
+Fix \(q\in\{1/4,1/3\}\). Give an item of size \(x\) the price
+\[
+ w_q(x)=
+ \begin{cases}
+ 0 & 0<x\le q,\\
+ 1/2 & q<x\le 1/2,\\
+ 1 & 1/2<x\le1.
+ \end{cases}
+\]
+Call the three classes free, medium and large, respectively.
+Since \(2w_q(x)<4x\), a feasible bin contains fewer than four half-price
+units, hence at most three. Write \(P=\sum_i w_q(x_i)\) and
+\(\Delta=3k/2-P\ge0\). A bin of price \(3/2\) contains either a large and
+a medium item or three medium items, possibly with free items. We call
+such a bin a \emph{full-price bin}; its load need not be one. The
+choice of \(q\) determines which items are free, and thus both the
+shortfall \(\Delta\) and the following cut.
+
+Cut the order just after the last free item whose destination had load
+at most \(1/2\) immediately before its arrival. A new bin has prior load
+zero. If there is no such placement, take the empty prefix. For
+\(q=1/3\) this is the type of cut used by Kenyon~\cite{Kenyon}.
+
+Write \(b\) for the number of bins at the cut, \(V_f,P_f\) for the
+volume and price up to and including the cut, and \(I_o\) for the price
+subsequently placed in those \(b\) old bins. Count as new all bins
+opened after the cut. Let \(F\) count the new bins of final price
+\(3/2\), and put \(\delta=1/2\) if any new bin ends with just one medium
+item and nothing else, and \(\delta=0\) otherwise.
+
+\begin{lemma}\label{lem:balance}
+On every order,
+\begin{equation}\label{eq:balance}
+ B=b+P-P_f-I_o-\tfrac12 F+\delta .
+\end{equation}
+At a nonempty cut caused by an item of size \(z\), every old bin other
+than its destination has load strictly greater than \(1-z\).
+\end{lemma}
+\begin{proof}
+Every new bin starts with an item of positive price. If its final price
+is less than one, it started with a medium item. A second item could
+not have been free, since the load was then at most \(1/2\). The bin
+is therefore a singleton. There is at most one such bin by
+Lemma~\ref{lem:separation}. The other new bins have price one or
+\(3/2\), and the total price in the new bins is \(P-P_f-I_o\). This
+gives~\eqref{eq:balance}.
+
+If the cut item opens a bin, every previous bin rejects it. Otherwise
+the chosen bin had load at most \(1/2\), so every other old bin was
+strictly fuller by Lemma~\ref{lem:separation}. BF would have preferred
+any such bin in which the item fit.
+\end{proof}
+
+At a fixed cutoff \(q\), let \(\mathcal M_r\) be the largest excess of
+\(r\) times the volume over the price of a prefix, for \(r\ge0\):
+\begin{equation}\label{eq:price-peak}
+ \mathcal M_r=\max_{0\le j\le n}\sum_{i=1}^j
+       \bigl(r x_{\sigma(i)}-w_q(x_{\sigma(i)})\bigr).
+\end{equation}
+At \(r=1/(1-q)\), the volume at the cut pays for all but one old
+bin. Adding the possible half-unit shortfall \(\delta\) to that one
+bin would charge too much: the two exceptions are linked.
+
+\begin{lemma}\label{lem:refill}
+For \(r=1/(1-q)\), every order satisfies \(B\le1+P+\mathcal M_r\).
+If the cut is nonempty and the destination has load \(a\) just after
+the cut, then either \(ra\ge\delta\) or its first subsequent receipt
+has positive price and precedes the opening of the new singleton.
+\end{lemma}
+\begin{proof}
+An empty cut gives \(B\le P+1/2\). Otherwise
+\(b\le1+r(V_f-a)\) by Lemma~\ref{lem:balance}. If \(ra<\delta\),
+then \(\delta=1/2\) and \(a<1/2\). The medium item that opens the
+singleton would have fit in the cut item's bin had that bin remained
+untouched. The first item added to it after the cut must therefore
+arrive before the singleton opens. It cannot be free, by the choice
+of the cut. Reserving half a unit of its price covers \(\delta\).
+In either case \(\delta\le ra+I_o\), and
+\eqref{eq:balance} gives
+\[
+ B\le 1+P+rV_f-P_f\le 1+P+\mathcal M_r .\qedhere
+\]
+\end{proof}
+
+The same argument shows that at a nonempty cut
+\begin{equation}\label{eq:unpaid}
+ I_o<\delta\quad\Longrightarrow\quad
+ I_o=0,\quad \delta=1/2,\quad a>1/2.
+\end{equation}
+Indeed, prices come in half units, and if \(a\le1/2\) the singleton
+would force a receipt of positive price. When a reserve is needed,
+only half a unit is spent. It must be deducted before the same
+placement can be used for any further saving; the placement need not
+by itself raise the load above one half.
+
+The cut depends on the order. By taking the maximum
+in~\eqref{eq:price-peak} we have bounded its contribution without
+assuming that the cut is a stopping time.
+
+\subsection{A maximum under sampling without replacement}
+
+For any list of real scores \(y=(y_1,\ldots,y_n)\), let \(S_j\) be the
+sum of the first \(j\) scores in a uniform permutation and write
+\(\mathcal M(y)=\max_{0\le j\le n}S_j\), with \(S_0=0\). In particular,
+\(\mathcal M_r=\mathcal M(y)\) for \(y_i=rx_i-w_q(x_i)\). Write
+\(x_+=\max\{x,0\}\). To compare sampling with and without replacement,
+we first express the mean maximum in terms of fixed-length sums
+(see Spitzer~\cite{Spitzer}). Hoeffding's convex comparison~\cite{Hoeffding}
+then applies to the positive part of each sum.
+
+\begin{lemma}\label{lem:peak-mean}
+For any nonempty finite list of real scores,
+\begin{equation}\label{eq:peak-sum}
+ \E \mathcal M(y)=\sum_{j=1}^n\frac{1}{j}\E[(S_j)_+].
+\end{equation}
+If \(\sum_i y_i<0\), then
+\begin{equation}\label{eq:negative}
+ \E \mathcal M(y)\le\frac{\sum_i y_i^2}{-2\sum_i y_i}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The increase in the running maximum at time \(j\) is the excess, if
+positive, of the last height over all earlier heights. Rotate just the
+first \(j\) scores. To sum this increase over the rotations, extend
+the scores periodically and write \(H_i\) for their cumulative heights,
+so \(H_{i+j}=H_i+S_j\). Put \(A_i=\max_{i\le l<i+j}H_l\). For the
+rotation beginning at height \(H_i\), the last increase is
+\((H_{i+j}-A_i)_+\). It vanishes if \(S_j<0\). Otherwise the new height
+is at least the departing height \(H_i\), so the increase equals
+\(A_{i+1}-A_i\). Summing over the \(j\) rotations gives \((S_j)_+\).
+Each rotation preserves the law; averaging and adding the successive
+increases proves~\eqref{eq:peak-sum}. The same argument applies to
+independent draws with replacement.
+
+For fixed \(j\), compare the two sums by first drawing a uniform set
+of \(j\) labels. Independently generate the equality pattern of \(j\)
+draws with replacement from all \(n\) labels. Assign its distinct
+classes injectively and uniformly to labels in the set. Unconditionally
+this realizes the with-replacement law: given the pattern, the assigned
+labels form a uniform injection into all \(n\) labels by symmetry.
+Conditional on the set and the pattern, each position has expected
+score equal to the set average. Hence the conditional expected sum
+is the sum on the set. Convexity of the positive part shows that each
+term on the right of~\eqref{eq:peak-sum} can only increase on switching
+to replacement.
+
+Now draw independently from the empirical score distribution. Let
+\(X\) be one draw, \(\mu=\E X<0\), \(v=\E X^2\), and \(\mathcal M'_j\) the
+maximum of a walk of length \(j\) starting at zero. Write
+\(m_j=\E\mathcal M'_j\) and \(s_j=\E[(\mathcal M'_j)^2]\). Separating
+the first draw shows that the maximum over \(j+1\) steps has the law
+of \((X+\mathcal M'_j)_+\) with independent summands. Hence
+\[
+ s_{j+1}\le s_j+2\mu m_j+v.
+\]
+The means \(m_j\) are nondecreasing by extending a walk. If any of them
+exceeded \(v/(-2\mu)\), the second moments would thereafter decrease
+by at least a fixed positive amount at each step, which is impossible.
+Apply this bound at \(j=n\) and cancel the population size to obtain
+\eqref{eq:negative}.
+\end{proof}
+
+\subsection{Using the shortfall in price}
+
+Take \(q=1/4\) and \(r=4/3\). At full price the sum of the scores
+\(y_i=4x_i/3-w_q(x_i)\) is at most \(-k/6\), so Lemma~\ref{lem:peak-mean}
+applies. In general the sum can be as large as \(-k/6+\Delta\). The
+same shortfall \(\Delta\) that spoils the drift reduces the price term
+in Lemma~\ref{lem:refill}. We split this shortfall: keep \(pk\) as a
+direct saving, with \(0\le pk\le\Delta\), and use the rest to absorb
+part of the maximum. Thus on each order
+\begin{equation}\label{eq:clip}
+ \mathcal E_p=\pos{\mathcal M_{4/3}-(\Delta-pk)},\qquad
+ B\le (3/2-p)k+1+\mathcal E_p .
+\end{equation}
+We can deduct \(\Delta-pk\) from the list of scores before shuffling:
+no prefix loses more than this amount. The challenge is to restore
+negative drift without making the sum of squares too large.
+
+\begin{lemma}\label{lem:drift}
+With size cutoff \(q=1/4\), if \(0\le p\le3/100\) and
+\(pk\le\Delta\), then
+\begin{equation}\label{eq:drift}
+ \E\mathcal E_p\le \frac{1/4+p/6}{1/3-2p}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Consider one optimal bin of price \(P_0\), and let \(d=3/2-P_0\).
+We record two bounds on the sum of squared scores in this bin. Before
+any change it is at most \(1/4+d/6\). Indeed, for each item,
+\[
+ y_i^2\le \frac{4x_i}{9}-\frac{w_q(x_i)}6+
+                       \frac{\ind_{\{x_i>1/2\}}}{18}.
+\]
+For a free item this follows from \(x_i\le1/4\); for a medium or large
+item use \(|y_i|\le1/6\) or \(|y_i|\le1/3\), respectively. Sum over the
+bin, which has volume at most one and at most one large item.
+
+Let \(Q_+\) be the sum of the positive scores and \(Q_-\) the sum of
+the magnitudes of the negative scores in the bin. The same item bounds
+give
+\[
+ Q_-\le P_0/3\le1/2,\qquad
+ \sum_{y_i<0} y_i^2\le P_0/18+1/18\le5/36.
+\]
+Since \(Q_+-Q_-\le d-1/6\), reducing the positive scores proportionally
+by a total of \(\min\{Q_+,d\}\) leaves positive mass at most
+\((Q_--1/6)_+\le1/3\). Its squared scores sum to at most \(1/9\).
+After this reduction the squared scores in the bin therefore sum to
+at most \(1/4\).
+
+The reduction just described may leave some of \(d\) unused. Subtracting
+the remainder from a single score would needlessly increase its square.
+Instead take a fraction \(\theta\) of each proposed reduction, where
+\(\theta\Delta=\Delta-pk\) and \(0\le\theta\le1\) (take \(\theta=1\)
+if \(\Delta=0\)). Distribute the remaining deduction
+\(w=\theta\sum_{\rm bins}(d-Q_+)_+\) over \(l\) distinct auxiliary labels
+of score \(-w/l\). The real labels lose \(\theta\sum_{\rm bins}\min\{Q_+,d\}\),
+which together with \(w\) gives exactly \(\theta\Delta\).
+These are scores only; BF never packs an auxiliary
+item. Convexity of the square between the original and fully reduced
+scores gives the following bounds for the augmented list \(\widetilde y\):
+\[
+\begin{aligned}
+ \sum_i\widetilde y_i&=4V/3-P-(\Delta-pk)\le-(1/6-p)k,\\
+ \sum_i\widetilde y_i^2&\le(1-\theta)(k/4+\Delta/6)+\theta k/4+w^2/l
+                   =k(1/4+p/6)+w^2/l .
+\end{aligned}
+\]
+
+Shuffle all the labels. Deleting the additional labels gives the
+original shuffle by Lemma~\ref{lem:projection}. Every nonempty prefix
+of that shuffle ends at a real label in the longer word. Up to this
+label the total deduction is at most \(\Delta-pk\), and the empty
+prefix is still available. Thus \(\mathcal M(\widetilde y)\ge\mathcal E_p\)
+under this coupling. The sum of the modified scores is strictly negative.
+Apply~\eqref{eq:negative} and let \(l\) tend to infinity; only the term
+\(w^2/l\) needs to vanish. This proves~\eqref{eq:drift}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:constant-error}]
+At \(p=0\), Lemma~\ref{lem:drift} gives \(\E\mathcal E_0\le3/4\).
+The remaining unit in~\eqref{eq:clip} gives the claimed \(7/4\).
+\end{proof}

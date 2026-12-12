@@ -1,0 +1,471 @@
+\section{Best Fit from an arbitrary initial packing}\label{sec:warm}
+
+We now prove Lemma~\ref{lem:warm}. If a small item goes into an old
+bin, BF need not find room for it in a new one. Yet this apparent
+saving may break up a pair that could have taken a third item. The
+proof compares the openings on the actual run with the number of
+matches possible between earlier gaps and later items. The comparison
+works in both directions: a deterministic count limits the number of
+matches in terms of the openings, and the random order supplies enough
+matches to make this limit useful.
+
+Fix the initial packing, the schedule of \(m\) regular and at most \(u\)
+extra positions, and the causal rule for the extra positions. Among the
+regular labels \(W\), call an item small (\(S\)) if its size is at most
+\(1/2\), and large (\(L\)) otherwise. Write \(s,\ell\) for their respective
+counts. In a packing attaining the restricted optimum \(D(W)\), let \(a\)
+count bins with a large and a small item (\(LS\)) and \(b\) bins with
+three small items (\(SSS\)). Each large item occupies a distinct bin
+with at most one companion. The \(s-a-3b\) small items outside these
+bins and the triples use at least \((s-a-3b)/2\) more bins. Thus
+\begin{equation}\label{eq:warm-offline}
+ a\le\ell,\qquad a+3b\le s,\qquad
+ D(W)\ge\ell+\frac{s-a-b}{2}.
+\end{equation}
+If \(s=0\), at most \(\ell+u\) bins can open, which suffices even for
+\(W=\varnothing\). Henceforth \(s>0\).
+
+\subsection{Slots and openings}
+
+Give each bin a word recording the arrivals to it in chronological
+order, omitting its initial contents. Use \(S,L\) for regular items
+and \(E\) for an external placement. A skip contributes no letter.
+In a new bin starting with \(S\), the second letter either completes a
+pair (\(SS\)) or interrupts one (\(SL\) or \(SE\)). Let \(c\) and \(i\) count
+these two outcomes. Let \(P\) count the new bins still holding just their
+opening \(S\). At any time there is at most one such singleton, by
+Lemma~\ref{lem:separation} applied to the later of two regular openings.
+
+We call the opening \(S\) and, in an \(SS\) start, the second \(S\) the
+\emph{seeds} of the bin. Write \(w\) for the number of other small items,
+including those placed in old bins. Counting seeds gives
+\(s=2c+i+P+w\). To count openings, start with one bin per large item
+and one per completed pair. We must remove one bin for each large item
+placed in an old bin or in a bin starting with \(SS\); let \(v\) count
+these items. The only bins left to add are the \(P\) singletons and
+those new bins with no \(L\) that start with \(E\) or \(SE\). Let \(d\) count
+these latter bins. Each needs its own external placement, so \(d\le u\).
+Thus \(B_{\rm new}=\ell+c-v+P+d\).
+
+Eliminating \(c\) shows that the quantity to bound from below is
+\(U=w+i+2v\). In units of half a bin, \(U\) measures the saving against
+one bin per large item and half a bin per small item, before accounting
+for the singleton and the \(d\) bins charged to external placements:
+\begin{equation}\label{eq:warm-count}
+ \begin{aligned}
+ 2B_{\rm new}&=2\ell+s-U+P+2d,\\
+ 2c&=s-U+2v-P.
+ \end{aligned}
+\end{equation}
+The second identity will let us estimate how much space is available
+in pairs. To see the target for \(U\), subtract twice the desired leading
+term from the baseline and use~\eqref{eq:warm-offline}:
+\begin{equation}\label{eq:warm-target}
+ 2\ell+s-\frac{13}{5}D(W)
+ \le \frac{13a+13b-3s-6\ell}{10}
+ \le \frac{7a+13b-3s}{10}.
+\end{equation}
+When the offline packing consists entirely of triples the last expression
+is \(2b/5\), yet there is no large item to match. We must be able to use
+space left by BF's own pairs.
+
+In a comparison graph, each regular large item of size \(x\) supplies
+a slot of width \(1-x\) at its arrival, even if it did not open a bin.
+Each completed pair supplies a slot at its completion, of width equal
+to the residual capacity then left in its bin. Every regular small
+arrival is a demand. A slot can serve one strictly later demand whose
+size is at most its width. A matching uses each slot and each demand
+at most once. An item used as a demand can also be a seed of a pair
+supplying another match. All times include the external steps.
+
+A slot in this graph need not correspond to usable space in the run.
+For example, an \(SS\) start immediately followed by \(L\) supplies two
+slots, both in the same bin. This is why a large item counted by \(v\)
+receives two units in \(U\).
+
+\begin{lemma}\label{lem:warm-slots}
+On every trajectory, any matching in the comparison graph has at most
+\(U+u\) edges.
+\end{lemma}
+\begin{proof}
+We first delete slots until each surviving slot represents a different
+physical bin and its width is the actual free space up to first use.
+Keep only the slots of new bins starting with \(L\) or \(SS\), born at
+that initial \(L\) or at completion, respectively. Delete even these if
+the next letter after birth is \(L\) or \(E\); keep them if there is no
+next letter.
+
+To see that at most \(i+2v+u\) slots were deleted, consider first an
+\(L\) that did not open its bin. In an old bin or a new bin starting
+with \(SS\) charge it to \(v\); in a new bin starting with \(SL\) or
+\(SE\) charge it to \(i\); in one starting with \(E\) charge it to
+that opening placement. If an \(L\) immediately follows the initial
+\(SS\), the lost pair slot uses the second unit of the same \(v\)
+contribution. The remaining deletions are caused by an \(E\) immediately
+after the initial \(L\) or \(SS\). These placements are distinct and
+none opened its bin, so the external charges together cost at most \(u\).
+
+On the demand side keep the seeds and the actual first users of
+surviving slots. A first user is the next item placed in the bin after
+the slot was created, if such an item exists. It is a nonseed \(S\)
+by the deletion rule. With \(f\) first users, exactly \(w-f\) demands
+have been deleted.
+
+On this reduced graph BF realizes a greedy matching of size \(f\): serve
+a demand whenever possible, using the narrowest feasible slot available.
+Here a slot is available if it survived deletion, has been born and
+has not yet had its first user. It still has its original width, so at
+a first use BF makes exactly this choice. It remains to show that a seed cannot
+pass over a feasible slot. This is immediate for an opening seed. For a
+second seed, consider the singleton it joins.
+Every still available slot born before the singleton opened was unable
+to take its first seed and hence has load strictly above one half.
+While the singleton was waiting no other pair could complete, since
+that would require two simultaneous singletons. Thus later available
+slots all come from bare large items, also above half full. Best Fit
+would prefer any feasible one of these slots to the singleton.
+
+To prove optimality, make a maximum matching agree with the greedy
+rule one demand at a time. If greedy uses slot \(A\) and the matching
+skips the demand, assign \(A\) now, dropping its later use if necessary.
+If the matching uses \(C\) instead, assign \(A\) now and move \(C\) to
+the later use of \(A\), if any. Slot \(C\) is already available and is at
+least as wide as \(A\). When greedy skips, agreement on earlier demands
+forces the matching to skip as well. The reduced maximum is therefore
+\(f\). Restoring a vertex increases the maximum by at most one, so the
+original graph admits at most \(f+(w-f)+i+2v+u=U+u\) matches.
+\end{proof}
+
+We will build two matchings with disjoint supplies and disjoint demands.
+For the first, reserve the small labels in the \(a\) offline \(LS\) bins.
+This is an analytical choice made before shuffling; BF sees no marks.
+Write \(X\) for the maximum number of matches from the corresponding
+large items to these reserved labels. As in matching arguments for
+items larger than a third~\cite{AKL,ADKS}, a label need not be served
+by its original partner. We claim
+\begin{equation}\label{eq:warm-ls}
+ X\le U+u,\qquad \E X\ge a-e_X,\qquad e_X=20(1+a^{2/3}).
+\end{equation}
+The upper bound is Lemma~\ref{lem:warm-slots}. For the lower bound
+assume \(a>0\). Sort the offline pairs by nonincreasing slot width,
+breaking ties deterministically. Form groups of \(q=\lceil a^{2/3}\rceil\)
+pairs, setting aside the incomplete group. Offer each full group's slots
+to the next full group's demands. Every such demand fits every offered
+slot, so only the order matters. By Lemma~\ref{lem:projection}, in the
+joint order the \(q\) demands occupy a uniform subset of the \(2q\) positions.
+Matching a demand to any unused earlier slot leaves as many unmatched
+demands as the largest prefix excess of demands over slots, including
+the empty prefix: each failure increases this running maximum by one.
+The excess at any fixed prefix is twice its centered demand count.
+Lemma~\ref{lem:rank} thus bounds the expected maximum by \(18\sqrt q\).
+No slot or demand belongs to two comparisons. The first group and the
+remainder lose at most \(2q\) demands, so the total expected loss is at
+most \(2q+18a/\sqrt q\le e_X\).
+
+\subsection{Sampling candidates for pairs}
+
+The second matching uses slots supplied by \(SS\) starts and only
+unreserved demands. We cannot sample the two seeds of a successful
+pair as independent small items: their sizes help decide whether the
+pair forms. Instead, we record two trials without waiting to learn
+whether they succeed. If they turn out to be the wrong seeds, we
+will charge the discrepancy to an event already counted in \(U\), or
+to a block boundary.
+
+Fix an integer \(1\le H\le m\), to be chosen below. Use
+\(J_0=\lfloor m/H\rfloor\) full blocks of \(H\) regular arrivals and a
+possibly empty tail. These inner blocks, numbered from zero, end
+immediately after each multiple of \(H\) regular arrivals. In contrast,
+the outer blocks in Section~\ref{sec:upper} include the fillers up to
+the next core arrival. External steps between cuts are executed as
+usual. Let \(c_j\) count completions in full block
+\(j\) with both seeds in that block. Any other completion in a full
+block must use the one singleton that could have been waiting at its
+start. Charging tail completions to their second seeds gives
+\begin{equation}\label{eq:warm-missed}
+ 0\le c-\sum_{j<J_0}c_j\le J_0+H.
+\end{equation}
+Start an interval at the beginning of each full block and restart
+only at a counted completion. In each interval record the following
+two trials, if they occur:
+\begin{enumerate}
+ \item Record the first regular small arrival, wherever it is placed.
+ \item Wait until a regular small arrival opens a bin for the first
+       time in this interval. This may be the first trial itself.
+       Record the next regular small arrival after that opening.
+\end{enumerate}
+An interruption does not cancel a trial or entitle us to another draw.
+At the end of the block we keep any records from an unfinished interval.
+
+Each completed interval contains exactly two trials. The opening seed
+of the pair that completes it must lie in the interval: both seeds are
+in the block, and an opening before the previous counted completion
+would have left two singletons waiting at once. Thus the first opening
+sought by the procedure occurs no later than that opening seed, and
+the second trial no later than the completion. In the list of trials,
+completed interval \(\nu\) therefore occupies positions \(2\nu-1,2\nu\),
+numbering from one. An unfinished interval adds at most two records
+at the end.
+
+At a counted completion we give the pair slot a \emph{virtual width}:
+one minus the sum of the trial sizes. The release time is still the
+actual completion, even if the trials occurred earlier. Let \(Z_j\) be
+the maximum number of matches from these virtual slots to strictly
+later unreserved small demands in the same block, and put
+\(Z=\sum_{j<J_0}Z_j\). In particular \(0\le Z_j\le c_j\le H\).
+The score depends only on the observed block and its initial history.
+
+\input{figures/trials}
+
+In Figure~\ref{fig:trials} all six small items are unreserved. The
+first trial, of size \(0.20\), goes into an old bin, while \(0.45\) and
+\(0.40\) form the first pair. The virtual slot computed from \(0.20\) and
+\(0.40\) can serve the demand of size \(0.34\); the real slot cannot.
+The nonseed in the old bin pays for the discrepancy.
+
+The matching of size \(X\) uses large-item slots and reserved demands;
+the one of size \(Z\) uses pair slots and unreserved demands. The only obstacle to applying
+Lemma~\ref{lem:warm-slots} to their union is a virtual width that may
+not be available in the comparison graph.
+
+\begin{lemma}\label{lem:warm-joint}
+On every trajectory, \(X+Z\le 2U-2v+u+J_0\).
+\end{lemma}
+\begin{proof}
+Delete from each matching counted by \(Z_j\) the edges whose supplying
+slot is \emph{contaminated}: the two trials are not the two actual
+seeds in order. What remains is a matching on genuine pair slots at
+their true release times. Its demands are unreserved, even when they
+themselves serve as trials. Hence we can take its union over all blocks
+and add a matching attaining \(X\). The latter uses only large-item slots
+and reserved demands. By Lemma~\ref{lem:warm-slots} the union has size
+at most \(U+u\).
+
+It remains to bound the deleted edges. Each contaminated slot loses at
+most one edge. If the first trial did not open a bin, it was a nonseed
+unless it completed a singleton carried into the block. The latter can
+happen only once per block. If the first trial opened a bin other than
+the one completing the interval, its singleton must have been interrupted
+before the successful opening. Otherwise it would either have completed
+the interval itself or still be waiting when another singleton opened.
+Finally, if the first trial opened the right bin but the second trial
+arrived before completion, this second trial could neither open a bin
+nor join a different singleton. It was a nonseed.
+
+Thus each contaminated slot costs a nonseed, an interrupted singleton
+or a block boundary. The completed intervals are disjoint, so the first
+two costs draw on distinct events counted by \(w\) and \(i\), respectively.
+Distinctness is needed within this count, not between it and the
+separate bound on deletions in Lemma~\ref{lem:warm-slots}.
+At most one slot per block needs the boundary charge. Restoring the
+lost edges therefore adds at most \(w+i+J_0=U-2v+J_0\) to \(U+u\).
+\end{proof}
+
+How large a fraction of the virtual slots should we expect to use?
+Consider two successive batches of \(g\) completed intervals each. Match
+the first batch's \(g\) virtual slots to unreserved trials among the
+\(2g\) records of the second. All supplies precede all demands, so only
+the sizes matter. At any threshold \(z\), a match either uses width at
+least \(z\) or
+serves a demand strictly smaller than \(z\). Since the neighborhoods of
+the demands are nested, the matching number is exactly the minimum of
+\(g\) and all these sums of two counts (Appendix~\ref{app:warm}).
+
+Replace the two counts by their means in an ideal experiment with
+independent draws from the small labels of a given stock. Let \(F\) be
+the size distribution of one such draw and \(G(z)\) the probability that
+it is unreserved and has size strictly below \(z\). Both use \emph{all}
+small labels as the denominator. For independent sizes \(Y_1,Y_2\) of
+law \(F\), the resulting benchmark per slot is
+\begin{equation}\label{eq:warm-kappa}
+ \kappa=\min\left\{1,\inf_{0\le z\le1}
+ \left[\Pr(Y_1+Y_2\le1-z)+2G(z)\right]\right\}.
+\end{equation}
+We have minimized expected counts per slot. The expected minimum may
+be smaller; we bound the gap by controlling the deviations uniformly
+in \(z\). If there are no small labels, set \(\kappa=0\).
+
+For the full set \(W\), the \(b\) offline triples alone guarantee
+\begin{equation}\label{eq:warm-triple-use}
+ \kappa\ge 6(b/s)^2.
+\end{equation}
+Indeed, when \(z>1/3\), each triple has an unreserved minimum strictly
+below \(z\), so \(2G(z)\ge2b/s\ge6(b/s)^2\). When \(z\le1/3\), a triple
+may have no such small entry. We count compatible ordered draws for
+the first term of~\eqref{eq:warm-kappa}, using the second term to pay
+for a temporary change of sizes. Write each triple in
+nondecreasing order \(x\le y\le w'\), retaining distinct labels even at
+ties. Whenever \(y+w'>1-z\), temporarily reduce the largest entry to
+\(x\). Then \(x<z\) by feasibility, and the two largest entries after
+the change have sum \(x+y\le1-w'\le1-z\), since
+\(w'>(1-z)/2\ge z\). If \(d_0\) entries were changed, their distinct
+original row minima show that \(d_0\le sG(z)\).
+
+Take any ordered pair of the resulting rows, allowing the same row
+twice. In the row with the larger maximum (either in a tie), both
+entries other than a chosen maximum can be combined with every entry
+of the other row at total size at most \(1-z\). This gives at least
+six ordered choices per row pair. All \(6b^2\) choices so counted are
+distinct ordered label pairs, since rows are disjoint and the two
+coordinates specify their rows. A repeated label in the two coordinates
+is allowed. Restoring the original sizes loses at most \(2sd_0\) ordered
+pairs, by counting those touching a changed label in either coordinate.
+Dividing by \(s^2\) and adding \(2G(z)\) proves the desired lower bound
+at this threshold. The cap at one is harmless since \(3b\le s\).
+
+\subsection{From independent trials to the permutation}
+
+Fix the history up to the start of full block \(j\), including all
+revealed labels. Its remaining stock consists of \(r=m-jH\) regular
+labels. Write \(F_r,G_r,\kappa_r\) for the preceding quantities on this
+stock, and reserve \(F,G,\kappa\) for the original set \(W\). The marks
+on the labels do not change. We want to compare the number \(c_j\) of
+within-block pair completions with the matching score \(Z_j\) of their
+virtual slots.
+
+First replace the block by \(H\) independent uniform draws from the
+remaining stock. Replay the same causal policy, extended to repeated
+labels as in Lemma~\ref{lem:warm}. Distinguish repeated occurrences by
+time. Both \(c_j\) and \(Z_j\) are then functions of the block word: no
+edge used in \(Z_j\) reaches beyond the end of the block.
+
+For any positive integer \(g\) we claim that under independent sampling
+\begin{equation}\label{eq:warm-iid}
+ \kappa_r\E_{\rm iid}c_j\le \E_{\rm iid} Z_j+
+ 2g+25\lfloor H/g\rfloor\sqrt g.
+\end{equation}
+If the stock has no small labels the inequality is immediate. Otherwise
+fix the positions of the small and large items and the large labels
+in this independent block. The small positions still carry independent
+uniform small labels. Before seeing the label at any such position, we
+know whether to record it. We record it if it is the first small arrival
+of the interval, or the first small arrival after the interval's first
+regular small opening. Its placement may affect later selections, never
+its own. This is where causality of the external actions is needed.
+
+Keep every record, including those in the unfinished interval. At the
+deadline, pad this list to length \(2H+2g\) with fresh independent small
+labels from the same stock. Given the pattern and large labels, the padded
+list has the product law. It need not be independent of the number of
+completed pairs. To see the product law, induct backwards on the remaining number of small positions,
+for every possible history. At the deadline all missing entries are
+fresh draws. If a position is skipped, the induction gives the same
+product law for the remaining entries after every update of the history.
+If it is recorded, its label has the required law, and by induction
+the rest of the list has the same product law regardless of that label.
+We will therefore bound losses at fixed batch indices before using the
+random number of completed pairs.
+
+Pair the entries consecutively and group the pairs in batches of \(g\).
+For each fixed \(\nu=1,\ldots,\lfloor H/g\rfloor\), let \(M_\nu\) be the
+maximum number of matches from the \(g\) widths of batch \(\nu\) to the
+unreserved entries in batch \(\nu+1\), using only the size constraint.
+Uniform deviations of the two threshold counts from their means control
+the deficit of each such matching. Appendix~\ref{app:warm} gives
+\[
+ \E_{\rm iid}\pos{g\kappa_r-M_\nu}\le25\sqrt g
+\]
+with the pattern and large labels still fixed.
+
+Padding is only for this estimate. To obtain actual edges of the
+virtual matching, keep the first \(L_j=\lfloor c_j/g\rfloor\) batches,
+which consist entirely of records from completed intervals.
+For \(1\le\nu<L_j\), every demand in batch \(\nu+1\) arrives after all
+completions of batch \(\nu\). The matches for these comparisons can
+therefore be used together in \(Z_j\): no completion supplies twice and
+no arrival is used twice as a demand. In particular,
+\(Z_j\ge\sum_{1\le\nu<L_j} M_\nu\) for every padding. We miss at most
+\(2g\) completions, from the last full batch and the remainder. Charging
+all positive deficits, including those for unused comparisons, gives
+\[
+ \kappa_r c_j\le Z_j+2g+
+ \sum_{\nu=1}^{\lfloor H/g\rfloor}\pos{g\kappa_r-M_\nu}.
+\]
+This bound holds for the realized \(L_j\), while the sum on the right
+has a deterministic range. Take expectations and then average over
+the pattern and the large labels. This gives~\eqref{eq:warm-iid} for
+the unpadded block statistics under sampling with replacement.
+
+We now return to the actual block, still given its initial history.
+Its law is the independent law conditioned on distinct labels within
+this block (Lemma~\ref{lem:projection}); the stock already excludes
+all previously exposed labels. A collision has probability at most
+\(H^2/r\). For any statistic in \([0,H]\), separating the collision and
+no-collision cases therefore changes the mean by at most \(H^3/r\).
+Apply this to \(c_j\) on the left of~\eqref{eq:warm-iid} and to \(Z_j\)
+on the right, using \(\kappa_r\le1\). With bars denoting the actual
+block-start conditional means, we obtain
+\[
+ \kappa_r\bar c_j\le\bar Z_j+2g+25\lfloor H/g\rfloor\sqrt g+2H^3/r.
+\]
+
+To replace \(\kappa_r\) by \(\kappa\), let \(p_r\) be the fraction of the
+remaining labels that are small. If \(p_r\) is tiny, the conditional
+frequencies defining \(F_r,G_r\) may fluctuate widely. But every counted
+completion needs two small items, so \(2\bar c_j\le Hp_r\). This cancels
+the denominator in the error that matters, namely
+\(|\kappa_r-\kappa|\bar c_j\). Appendix~\ref{app:warm} bounds the sum of
+its expectations by \(72\sqrt m\). Sum the conditional estimates using
+\(r\ge(J_0-j)H\) and include the omissions in~\eqref{eq:warm-missed}.
+This gives
+\begin{equation}\label{eq:warm-error}
+\begin{aligned}
+ \kappa\E c&\le\E Z+e_Z,\\
+ e_Z&=J_0\bigl(2g+25\lfloor H/g\rfloor\sqrt g\bigr)
+ +2H^2\sum_{\nu=1}^{J_0}\frac1{\nu}+72\sqrt m+J_0+H.
+\end{aligned}
+\end{equation}
+
+We can now use the full-stock bound \(\kappa\ge6(b/s)^2\) from
+\eqref{eq:warm-triple-use}. It would not have been legitimate to apply
+it to each remaining stock, which may have lost members of the offline
+triples. In expectation, the \(LS\) matching covers at least \(a-e_X\)
+reserved demands and the \(SS\) trial matching at least
+\(6(b/s)^2\E c-e_Z\) unreserved demands. The dependence on the number
+\(c\) of pairs actually completed by BF is useful: unless \(U\) is
+already large, the second identity in~\eqref{eq:warm-count} forces many
+such pairs.
+
+Put \(\theta=3(b/s)^2\le1/3\). Combining the two estimates with the
+pathwise joint bound in Lemma~\ref{lem:warm-joint} gives
+\[
+ a+2\theta\E c-e_X-e_Z\le \E(X+Z)\le 2\E U-2\E v+u+J_0.
+\]
+The \(J_0\) on the right allows for contamination by a singleton present
+at a block boundary. The \(J_0\) in \(e_Z\) accounts instead for pairs
+whose seeds straddle a boundary. Substituting \(2c=s-U+2v-P\) gives
+\[
+ (2+\theta)\E U\ge a+\theta s+(2+2\theta)\E v-\theta\E P
+                      -u-J_0-e_X-e_Z.
+\]
+Since \(v\ge0\) and \(\theta P\le1\), we can drop the term in \(v\) and
+charge at most one for \(\theta P\). Combining this with~\eqref{eq:warm-ls}
+and using a common error bound yields
+\[
+ \E U\ge\max\left\{a,\frac{a+\theta s}{2+\theta}\right\}
+ -2u-e_X-e_Z-J_0-1.
+\]
+When all offline bins are triples, \(a=0\) and \(s=3b\). The first term
+in the maximum vanishes, but the second is \(3b/7\), more than the
+required \(2b/5\).
+
+For general \(a,b\), the scalar comparison in Appendix~\ref{app:warm}
+and the target in~\eqref{eq:warm-target} give
+\[
+ \max\left\{a,\frac{a+\theta s}{2+\theta}\right\}
+ \ge \frac{7a+13b-3s}{10}\ge 2\ell+s-\frac{13}{5}D(W).
+\]
+Thus the expected saving cancels all but \((13/5)D(W)\) of the baseline,
+up to the stated losses. In the opening count
+\(2B_{\rm new}=2\ell+s-U+P+2d\), use \(P\le1\) and \(d\le u\), then
+divide by two to obtain
+\[
+ \E B_{\rm new}\le \frac{13}{10}D(W)+2u+\frac{e_X+e_Z+J_0+2}{2}.
+\]
+The batch loss per block has order
+\(g+H/\sqrt g\), so take \(g=\lceil H^{2/3}\rceil\). Across all blocks
+this costs order \(mH^{-1/3}\), while collisions cost at most order
+\(H^2(1+\log m)\). With \(H=\lceil m^{3/8}\rceil\), both fit within an
+error of order \(m^{7/8}\). Appendix~\ref{app:warm} gives the explicit
+bound \((e_X+e_Z+J_0+2)/2\le272(1+m^{7/8})\). This proves
+Lemma~\ref{lem:warm} and completes the upper bound.

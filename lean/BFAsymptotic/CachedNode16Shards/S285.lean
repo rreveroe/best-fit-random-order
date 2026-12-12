@@ -1,0 +1,33 @@
+import BFAsymptotic.CachedNode16Shards.Base
+
+namespace BFAsymptotic.ExactNode.CachedNode16
+open TierKey Bellman
+
+set_option maxRecDepth 10000
+set_option maxHeartbeats 12000000
+
+private theorem block_2565 : block 2565 = true := by decide +kernel
+private theorem block_2566 : block 2566 = true := by decide +kernel
+private theorem block_2567 : block 2567 = true := by decide +kernel
+private theorem block_2568 : block 2568 = true := by decide +kernel
+private theorem block_2569 : block 2569 = true := by decide +kernel
+private theorem block_2570 : block 2570 = true := by decide +kernel
+private theorem block_2571 : block 2571 = true := by decide +kernel
+private theorem block_2572 : block 2572 = true := by decide +kernel
+private theorem block_2573 : block 2573 = true := by decide +kernel
+
+theorem checked_S285 (b : ℕ) (hl : 2565 ≤ b) (hh : b < 2574) : b < 4440 → block b = true := by
+  intro hfinite
+  have h : b = 2565 ∨ b = 2566 ∨ b = 2567 ∨ b = 2568 ∨ b = 2569 ∨ b = 2570 ∨ b = 2571 ∨ b = 2572 ∨ b = 2573 := by omega
+  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact block_2565
+  · exact block_2566
+  · exact block_2567
+  · exact block_2568
+  · exact block_2569
+  · exact block_2570
+  · exact block_2571
+  · exact block_2572
+  · exact block_2573
+
+end BFAsymptotic.ExactNode.CachedNode16

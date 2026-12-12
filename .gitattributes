@@ -1,0 +1,7 @@
+* -text
+*.pdf binary
+lean/BFAbsolute/Cert/TailRows/C_*.lean linguist-generated=true
+lean/BFAbsolute/Rank78/FixedBatchCertificate/*.lean linguist-generated=true
+lean/BFAsymptotic/CachedNode*Shards/** linguist-generated=true
+lean/BFAsymptotic/PackedNode*Shards/** linguist-generated=true
+lean/BFAsymptotic/CachedNode*Data/** linguist-generated=true

@@ -1,0 +1,31 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.61cm,y=0.69cm,font=\small]
+ \fill[black!5] (0,-0.35) rectangle (12,2.9);
+ \foreach \x in {0,7,12,15,18,19} {\draw[black!50,thin] (\x,-0.32) -- (\x,2.86);}
+ \foreach \x/\s in {3.5/1,9.5/2,13.5/3,16.5/4}{
+   \node at (\x,2.46) {block \(\s\)};}
+ \draw[black!50] (0,1.55) -- (19,1.55);
+ \draw[black!50] (0,0.43) -- (19,0.43);
+ \foreach \x in {0.5,4.5,5.5,6.5,9.5,11.5}{
+   \draw[fill=white] (\x,1.55) circle[radius=2.0pt];}
+ \foreach \x [count=\j] in {1.5,2.5,3.5,7.5,8.5,10.5,12.5,13.5,14.5,15.5,16.5,17.5,18.5}{
+   \draw[thin,black!38] (\x,1.55) -- (\x,0.43);
+   \fill[ink] (\x,1.55) circle[radius=2.2pt];
+   \node[fill=white,inner sep=1pt,font=\footnotesize] at (\x,0.43) {\(\j\)};}
+ \node[anchor=east] at (-0.12,1.55) {arrivals};
+ \node[anchor=east] at (-0.12,0.43) {core rank};
+ \draw[very thick,ink] (12,-0.44) -- (12,2.93);
+ \node[above,ink] at (12,2.93) {selected cut};
+ \draw[{Bar}-{Bar},thin] (0,-0.68) -- (11.91,-0.68);
+ \draw[{Bar}-{Bar},thin] (12.09,-0.68) -- (18,-0.68);
+ \node at (6,-1.13) {volume share \(6/13\)};
+ \node at (15,-1.13) {core share \(6/13\)};
+ \node[right,inner sep=1pt,font=\footnotesize] at (18.11,-0.73) {tail};
+\end{tikzpicture}
+\caption{Block boundaries for \(h=3\). Solid dots are core arrivals;
+open dots are fillers. A filler after core item 6 but before item 7
+belongs to block 2. If the cut is after block 2, the two leading charges
+use six core positions each. The last core item is paid for separately.}
+\label{fig:clock}
+\end{figure}

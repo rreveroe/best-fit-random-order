@@ -1,0 +1,279 @@
+\section{Finite checks for the return-cycle bound}\label{app:gain}
+
+Only the continuation bounds in Section~\ref{sec:gain} require a search
+for potentials. Once these are supplied, their validity is decided by
+local inequalities. The other numerical task, evaluating the stopped
+expectation, has an exact integer recurrence. The companion guide
+\texttt{ARTIFACT-GUIDE.md} identifies the row data, the settlement
+dictionary and the node graphs, and specifies their encodings. Here
+we give the tests on the decoded objects and prove why they suffice.
+Checking the numerical premises requires the witness data in the
+accompanying formalization. In particular the rounded endpoints alone
+cannot certify the node equalities.
+
+\subsection{Checking the continuation bounds}\label{gain:rows}
+
+Use the class order \(Q-2,Q-1,Q+3,Q+6,A,D\), with weights
+\((b_0,\ldots,b_5)=(3,3,1,1,10,5)\). The first two classes have equal
+weight; this order fixes the numerical codes. Index the coarse rows
+by \(0\le i<546\), writing \(s_i\) for the multiset and \(H_i,L_i\)
+for the proposed columns. Row zero alone is empty, with entries \(1,0\).
+Require \(H_i\ge1\) and, whenever \(q(s_i)=0\),
+\[
+ H_i\le120403829/10^8,\qquad L_i\ge-180445168/10^8.
+\]
+These last two comparisons suffice for the extrema in
+Lemma~\ref{gain:pot} since \(Z\ge0\).
+
+For each source row \(s_i\) and arrival class \(j\), enumerate coarse
+outcomes \((t,o)\). If no bin is certain to fit, include the multiset
+with the arriving singleton added, with opening bit one. For each key
+that may fit and is not preceded by a certain fit, remove one copy and
+insert each permitted replacement in turn, with bit zero. Closure means
+no replacement. Meeting \(A\) and \(D\) at a singleton allows two outcomes.
+An inner pair with offsets \(u,w\) receiving an inner offset \(y\) leaves
+\(N_{-u-w-y}\) exactly when \(-u-w-y\ge-2\). Use the layer erasures of
+Lemma~\ref{gain:keys} for the other updates.
+
+There are two distinct checks on a successor. Write \(\uplus\) for
+multiset addition. The ordinary check is required for every outcome:
+find a row \(l\) and excess \(f\ge0\) such that
+\[
+ t=s_l\uplus f\{M\},\qquad f=0\ \text{or}\ q(s_l)=8.
+\]
+For this representation set
+\[
+ (U,V)=\begin{cases}
+ (H_l,L_l),&f=0,\\
+ (H_{\rm hi}(t),L_{\rm hi}(t)),&f>0.
+ \end{cases}
+\]
+The same witness must satisfy both \(U\le u_{ij}\) and \(v_{ij}\le o+V\),
+where \(u_{ij},v_{ij}\) are the proposed bounds for this class. For a
+saturated source row, \(q(s_i)=8\), also check coverage after restoring
+one copy: \(t\uplus\{M\}\) must have a representation whose row contains
+eight mixed bins, even if its excess is zero. No second column test is
+needed for this representation, since the positive-excess source uses
+the drift inequalities.
+
+Only after testing every possible outcome within a class do we average
+over arrival classes. Require
+\[
+ \begin{aligned}
+ \frac{\lambda}{23}\sum_{j=0}^5 b_j u_{ij}&\le H_i,&
+ L_i&\le\frac1{23}\sum_{j=0}^5 b_j v_{ij}-c &&(i\ne0),\\
+ \frac{\lambda}{23}\sum_{j=0}^5 b_j u_{0j}&\le C.&&&
+ \end{aligned}
+\]
+All six classes in all 546 rows pass. Repeated copies of an outcome do
+not affect the checks. No probability is assigned to the alternative
+destinations within a class.
+
+For example, the first step creates a singleton, with no uncertainty
+about the next key. The six upper entries in row zero, multiplied by
+\(10^8\), are
+\[
+ 105099025,\ 104944307,\ 104798244,\ 104427730,\ 104786368,\ 106823506.
+\]
+Their weighted sum with the integer weights above is \(2421337180\).
+Multiplying by \(\lambda/(23\cdot10^8)\) gives exactly the constant
+\(C\) in Lemma~\ref{gain:pot}. The check at empty thus differs from the
+one at every other row: no return is counted before the first item.
+
+The boundary payment must depend only on the coarse state, even if
+several rows represent it. Let \(f(s)\) be the integer returned by the
+fixed dictionary procedure in the companion guide. Evaluate this lookup
+on all rows, but use it for settlement only below eight mixed bins:
+\[
+ F(s)=\begin{cases}
+  10^{-8}f(s),&q(s)<8,\\
+  L_{\rm hi}(s),&q(s)\ge8.
+ \end{cases}
+\]
+Check \(f(\varnothing)=0\) and \(10^{-8}f(s_i)\le L_i\) on every row,
+using the actual lookup. If two rows have the same dictionary key,
+the returned value must pass both comparisons. No injectivity of the
+key is assumed. Below eight there is no excess. For any row with at least eight mixed
+bins and zero excess, the maximum defining \(L\) dominates the linear
+payment. With positive excess they coincide. Thus the argument does
+not require a separate upper bound on the mixed count of an arbitrary
+zero-excess row. These are precisely the cases needed for
+\(F\le L\) on the reference process.
+
+\subsection{Exact finite-horizon values}\label{gain:rec}
+
+For a node \(d\), let \(D=23d\) be the weight sum. Give the inner
+letters weights \(3d,3d,d,d\) in the preceding order. The remaining
+letters are \(A_0,\ldots,A_{d-1}\) followed by \(D_0,\ldots,D_{d-1}\), of
+weights 10 and 5 per letter, respectively. Denote the weight of letter
+\(a\) by \(p_a^{\rm int}\). A graph row \(j\) records the sorted list of
+active keys and a bit indicating whether at least one letter has been
+read. The root has the empty list and bit zero. A row is stopped when
+the bit is one and the list is empty or when the outer record count
+exceeds three. For every nonstopped row and every letter \(a\), execute
+Lemma~\ref{gain:keys}, set the bit to one and sort. Denote the successor
+by \(j(a)\) and the opening by \(o_{ja}\). On entering a stopped row one
+may first replace all layers by zero and sort again: the stop test and
+coarse multiset are unchanged and no further letter will be processed.
+In particular, a return never points back to the compulsory first step.
+
+Write \(s(j)\) for the coarse multiset. With
+\[
+ S=138\cdot10^8,\qquad \delta=cS=49\cdot10^8,\qquad
+ t_j=S F(s(j)),
+\]
+the terminal numerators are integers on the reachable graph: a step
+increases the number of outer records by at most one, so even at a
+stopping row reached from the root we have \(q\le4\) and use the
+dictionary. If additional rows are supplied, check integrality of their
+terminal numerators as well. For \(0\le h\le22\), let \(V_h(j)\) denote
+the signed numerator with denominator \(SD^h\). Use the recursion
+\begin{equation}\label{gain:int}
+ \begin{aligned}
+ V_h(j)&=D^h t_j &&(h=0\text{ or stopped}),\\
+ V_h(j)&=\sum_a p_a^{\rm int}
+ \bigl[(So_{ja}-\delta)D^{h-1}+V_{h-1}(j(a))\bigr]
+ &&\text{otherwise}.
+ \end{aligned}
+\end{equation}
+The factor \(D^h\) in the first line sums the weights of all unused
+suffixes; it does not repeat the payment. In the second line division
+by \(SD^h\) gives exactly the conditional first-letter average. Induction
+on \(h\) therefore gives \(w_d=V_{22}(0)/(SD^{22})\). One can compute
+this by storing a value the first time a given list, bit and remaining
+horizon are encountered. Alternatively, check the root, terminal values,
+all outgoing edges of nonstopped rows and the recurrence on a supplied
+graph. Every path from the root is then covered by induction; extraneous
+rows and multiple copies of a state cannot change the root value.
+
+\subsection{Checking compressed graphs and integers}\label{gain:pack}
+
+To check several horizons with one congruence per row, choose an
+integer shift \(K\) and verify \(0\le b'_j=t_j+K\le M_0\) for all
+rows. Define the true shifted values by
+\[
+ U_h(j)=V_h(j)+(K+\delta h)D^h,\qquad
+ g_j=S\sum_a p_a^{\rm int}o_{ja}.
+\]
+At zero horizon \(U_0(j)=b_j'\); at a stopped row
+\(U_h(j)=(b_j'+\delta h)D^h\). Otherwise, for \(h\ge1\), the debit
+in \eqref{gain:int} cancels and
+\[
+ U_h(j)=g_jD^{h-1}+\sum_a p_a^{\rm int}U_{h-1}(j(a)).
+\]
+Since \(g_j\le SD\), \(\delta\le S\), and the weights sum to \(D\),
+induction gives \(0\le U_h(j)\le D^h(M_0+Sh)\). Choose an integer
+radix \(R_0>D^{22}(M_0+22S)\). This bound on the true digits is
+independent of the proposed integers.
+
+Assign row \(j\) a horizon \(h_j\) between zero and 22, with
+\(h_0=22\). Taking every horizon equal to 22 works. Shorter records are
+valid if on each nonstopped edge \(h_j\le h_{j(a)}+1\). For a proposed
+integer \(X_j\), check the following congruence modulo \(R_0^{h_j+1}\),
+using \(l=h_j\) and \(\Psi_l=\sum_{i=0}^{l-1}(R_0D)^i\):
+\[
+ X_j\equiv
+ \begin{cases}
+ \displaystyle\sum_{i=0}^{l}(b_j'+\delta i)(R_0D)^i,
+    &\text{stopped},\\[4pt]
+ \displaystyle b_j'+R_0\Bigl(g_j \Psi_l+\sum_a p_a^{\rm int}X_{j(a)}\Bigr),
+    &\text{otherwise}.
+ \end{cases}
+\]
+Precomputed moduli and geometric sums are compared with their defining
+expressions. The integers \(\sum_{i=0}^{h_j}R_0^i U_i(j)\) satisfy these
+congruences. Conversely, reduce first modulo \(R_0\): every lowest digit
+is fixed. If the first \(n\) digits are fixed in all rows storing that
+many digits, each row storing \(n+1\) digits can use those \(n\) digits
+of every successor by the horizon condition. The factor \(R_0\) then
+fixes the next digit. This proves uniqueness to the required precision
+even on a cyclic graph. There is no carry between true digits by the
+independent bound. Thus the root digit at place 22, less
+\((K+22\delta)D^{22}\), recovers \(V_{22}(0)\).
+
+The edge checks also survive compression. For a cached terminal value
+we check its key against the actual coarse multiset, its range and its
+equality with the shifted dictionary value in the applicable region.
+For encoded successors the decoder must invert the encoding on every
+reachable list. This follows by successive division by the base: the
+key digits are nonzero, in range and distinct for distinct keys. The
+length bound is checked before comparison, as are the opening bit and
+the flag distinguishing a positive return from the initial state.
+In a sorted list the first compatible key must have the priority of
+Lemma~\ref{gain:keys}.
+
+One transition can serve several letters of the same outer class if
+their layers have the same two strict comparisons with every layer
+in the current keys. Two distinct such layers cannot equal a retained
+layer. On the finite set of retained layers and a representative
+arrival layer, replacing the latter by another member and fixing the
+former is strictly increasing. The argument of Lemma~\ref{gain:poly}
+therefore gives the correct successor after substitution, before any
+terminal erasure. We still check the target and opening bit for each
+letter, and the expanded groups must enumerate the whole alphabet with
+its original weights.
+
+Finally, each piece of a partitioned graph certifies all rows in its
+specified index interval. The intervals together must cover the full
+row range of one graph. A target outside its source interval is checked
+against that same graph, including the horizon inequality. Thus the
+induction on digits applies across interval boundaries as well.
+
+\newpage
+\subsection{Signed interpolation and the numerical comparison}\label{gain:arith}
+
+Let \((\ell_d,\alpha_d,\eta_d)\) denote the archived rational entries
+for length, openings and terminal payment at node \(d\), stored at index
+\(d-1\). The comparison at the root for each \(1\le d\le22\) gives
+\[
+ V_{22}(0)=SD^{22}(\alpha_d-c\ell_d+\eta_d).
+\]
+This is one equality per node, not three separate certifications of the
+columns. In particular the rational combination on the right after
+division by \(SD^{22}\) is exactly \(w_d\). As a check on signs and
+indexing, the interpolation weights of Section~\ref{sec:gain} satisfy
+\(\sum_{d=1}^{22}\omega_d d^{-i}=256^{-i}\) for \(0\le i\le21\),
+by applying the interpolation identity to the monomials.
+
+Given the node equalities, the integer endpoints \(n_d\) in
+Table~\ref{tab:endpoints} allow the remaining cancellation to be checked
+in units of \(10^{-18}\). The comparison in each row is
+\[
+ n_d\le10^{18}\omega_d(\alpha_d-c\ell_d+\eta_d).
+\]
+It can be performed by clearing positive denominators. The rounding is
+after multiplication by the signed weight. In particular the negative
+entries are rounded towards minus infinity, not towards zero.
+
+\begin{table}[htbp]
+\centering
+\caption{Lower endpoints for the weighted contributions at the 22 nodes.
+The entry at \(d\) bounds the product \(\omega_d w_d\), not \(w_d\) alone.}
+\label{tab:endpoints}
+\small
+\(\begin{array}{rr@{\qquad\quad}rr}
+ d&n_d&d&n_d\\ \hline
+ 1&0&12&-562765339748045096848356\\
+ 2&-8839&13&2325722001589421178806643\\
+ 3&298811031&14&-7090739273193685531759431\\
+ 4&-601123384182&15&16107794432264747593064601\\
+ 5&235575942974682&16&-27334877127572696372786521\\
+ 6&-30785225531218062&17&34467671117740825228585852\\
+ 7&1794754654417877384&18&-31803653136542298979084317\\
+ 8&-55639854462847495364&19&20842425763349694331622042\\
+ 9&1027750980763575679518&20&-9181143891600706121183503\\
+ 10&-12219672350248520495232&21&2436285416849375430441460\\
+ 11&98707381251362039243628&22&-294181547365860115895872
+\end{array}\)
+\end{table}
+
+Adding the integers gives
+\[
+ \sum_{d=1}^{22}\omega_d w_d
+ \ \ge\ 10^{-18}\sum_{d=1}^{22}n_d
+ =\frac{2589796947162}{10^{18}}
+ \ >\ \frac{258979}{10^{11}}.
+\]
+All cancellations here occur in integer arithmetic; the size of the
+individual terms precludes using a few displayed decimal places of the
+node values for this comparison.

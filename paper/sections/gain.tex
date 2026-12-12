@@ -1,0 +1,356 @@
+\section{Certifying the return-cycle gain}\label{sec:gain}
+
+Charge \(c=49/138\) per arrival and credit one unit for each opening.
+The gain sought in Proposition~\ref{prop:gain} is small enough that even
+rare, unfinished cycles matter. Computing a short prefix exactly will
+suffice if we can bound what remains of the cycle from the state at
+which we stop.
+
+We use two descriptions of an active bin. The first retains its
+relevant layer information and determines the next BF decision up to
+equivalent choices. The second forgets the layers. For each arrival class it gives a set of possible transitions.
+We take the unfavorable choice within each class before averaging over
+classes. This yields a return-time bound and a terminal payment for the
+exact prefix calculation.
+
+\subsection{Residual capacities and layer indices}
+
+Work in the integer units of Section~\ref{sec:family}, and put
+\(X=a_{255}\). Call an inner item or an \(A_i\) a small item in this
+section; the remaining items are the \(D_i\). This distinction is local:
+even a \(D_i\) occupies less than half a bin. Write \(Q+u\) for a small
+size, so \(-2\le u\le X\). A bin remains active exactly while its free
+space is at least \(Q-2\).
+
+Table~\ref{tab:keys} assigns a key to each possible active bin. In an
+inner triple \(Q+v\) is the residual capacity. An inner pair stores its
+offsets in arrival order. An \emph{outer pair} consists of two small
+items, at least one of them an \(A\)-item. Its key stores only the
+highest layer of its \(A\)-items.
+
+\begin{table}[htbp]
+\centering
+\caption{Active bins in decreasing order of priority. The tests in the
+last column include exact fits.}\label{tab:keys}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Contents & Key & Accepted items \\
+\midrule
+Three inner items & \(N_v\) & Inner with offset at most \(v\) \\
+\(D_i\) and a small item & \(M_i\) & Inner, or \(A_j\) with \(j\le i\) \\
+Two inner items & \(P_{u,w}\) & All \\
+Other pair of small items & \(P_i\) & Small, or \(D_j\) with \(j\ge i\) \\
+One item & Item type & All \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{gain:keys}
+In any state reachable from empty, the multiset of active keys and the
+next item determine the opening indicator and the next multiset.
+BF uses the first compatible row of
+Table~\ref{tab:keys}, taking the least feasible \(v\) among triples or
+the least feasible \(i\) among mixed bins.
+\end{lemma}
+
+\begin{proof}
+Every singleton has at least \(2Q+64\) space left. A pair of small items
+has between \(2Q-2X\) and \(2Q+4\) left, hence accepts any small item.
+It accepts \(D_j\) if the sum of its offsets is at most \(2a_j\).
+For an inner pair the sum is at most \(12\); for an outer pair of key
+\(P_i\) it lies in \([a_i-2,2a_i]\). Since \(a_i-2>2a_i/3\), this gives
+the claimed threshold, including equality.
+
+Combining \(D_i\) with a small item leaves \(Q+2a_i-u\). For an
+\(A_j\) with \(j>i\) this is at most \(Q-a_i<Q-2\); otherwise the bin
+is active and its free space lies in
+\[
+ [Q+a_i,Q+2a_i+2].
+\]
+These intervals are strictly ordered by layer, with the upper endpoint
+below \(Q+3a_i\). This proves the acceptance rule for \(M_i\). Three
+small items including an \(A\) have offset sum at least \(32-4\), so
+only an inner triple can remain active. It has \(v\) equal to minus the
+sum of its offsets, and is retained exactly when \(v\ge-2\); always
+\(v\le6\).
+
+Two \(D\)-items leave at most \(4X\), a \(D\) and two small items at
+most \(2X+4\), and four small items at most \(8\). All three bounds
+are below \(Q-2\). Thus a placement into either of the first two rows
+removes the key, and a placement into a small pair can leave only the inner
+triple just described. A placement into a singleton makes the indicated
+pair or mixed bin if still active. With no compatible key a new singleton
+is added. These rules exhaust the possibilities by induction from the
+empty state.
+
+The free-space ranges of triples, mixed bins, pairs of small items and
+singletons are strictly separated, since \(Q=5X+5\). There is at most
+one singleton since any two items fit together. The two pair rows of
+Table~\ref{tab:keys} together contain at most one bin: creating another
+would require putting a small item in a singleton despite a fuller
+pair that accepts it. Among triples the free space orders the choices;
+among mixed bins distinct layers order them. Even two \(M_i\)'s with
+different free spaces have identical acceptance sets and lose one copy
+of the same key upon service. Thus the actual choice, including the rule
+favoring the earliest bin at equal load, always gives the stated multiset
+update.
+\end{proof}
+
+\subsection{Continuation bounds without layer indices}
+
+Consider an \(A_j\) arriving when the active keys are
+\(M_i\) and an outer pair. It closes the mixed bin if \(j\le i\);
+otherwise it closes the pair. Even if we forget the layers, we know
+that the item cannot open a bin. We exploit information of this kind
+without having to recover the conditional distribution of the layers.
+
+Erase the layer indices of \(M_i,P_i,A_i,D_i\), retaining multiplicities,
+the offsets of inner singletons and triples, and the unordered pair
+of offsets for an inner pair. Write \(s\) for this coarse multiset.
+By Lemma~\ref{gain:keys}, the only fits that depend on erased indices
+are an \(A\)-item into a mixed bin and a \(D\)-item into an outer pair.
+Call these fits possible but not certain. For each arrival class, allow
+a placement in any possibly feasible bin unless a higher-priority key
+is certain to fit. Use the order in Table~\ref{tab:keys}, treating both
+pair rows as one and ordering triples by increasing \(v\). Allow an
+opening only when there is no certain fit. When \(A\) and \(D\) meet in
+a singleton, allow both closure and survival as a mixed bin. All other
+updates follow the exact rules with the layers erased. This set contains
+the true next state and its opening indicator \(o\).
+
+Let \(q(s)\) count the mixed bins and set
+\[
+ Z(s)=q(s)+\#\{\text{active triples}\}+\#\{D\text{-singletons}\},
+ \qquad \lambda=101/100,\quad r=5/4.
+\]
+Whenever \(q(s)>0\), an inner item closes a triple or a mixed bin,
+reducing \(Z\) by one. An \(A\) cannot increase \(Z\), even if it turns
+a \(D\)-singleton into an \(M\). A \(D\) increases \(Z\) by at most one.
+Thus, conditionally on the entire history, with primes indicating the
+next state,
+\[
+ \E_p Z'\le Z-3/23,\qquad
+ \lambda\E_p r^{Z'}\le r^Z\,\frac{\lambda}{23}(8/r+10+5r)<r^Z.
+\]
+Define the high-inventory potentials by
+\begin{equation}\label{gain:high}
+ H_{\rm hi}(s)=\frac{120403829}{10^8}r^{Z(s)},\qquad
+ L_{\rm hi}(s)=-\frac{180445168}{10^8}-c\,\frac{23}{3}Z(s).
+\end{equation}
+At a source state \(s\) with \(q(s)>0\), the two drift estimates give
+\[
+ \lambda\E_p H_{\rm hi}(s')\le H_{\rm hi}(s),\qquad
+ L_{\rm hi}(s)\le\E_p[o-c+L_{\rm hi}(s')],
+\]
+where the second inequality also uses \(o\ge0\). The successor may
+have no mixed bin. The restriction on the source is essential: from
+empty, only a \(D\)-item creates a unit of \(Z\), so
+\[
+ \frac{\lambda\E_p H_{\rm hi}(s')}{H_{\rm hi}(\varnothing)}
+ =\frac{101}{100}\left(\frac{18}{23}+\frac{5}{23}\frac54\right)
+ =\frac{9797}{9200}>1.
+\]
+For nonempty source states with no mixed bin we use the checked table
+inequalities instead. The compulsory first step from empty has its own
+bound. At this boundary the constants in~\eqref{gain:high} put \(H_{\rm hi}\)
+above the upper table entries and \(L_{\rm hi}\) below the lower ones,
+allowing equality (Appendix~\ref{gain:rows}).
+
+The upper potential below controls an exponential moment of the return
+time. The lower potential bounds the expected future gain. For the
+finite calculation we also need a lower payment \(F\) that depends only
+on the coarse state, not on how that state was reached.
+
+\begin{lemma}\label{gain:pot}
+There are adapted potentials \(H,L\) along the actual process such that
+\(H\ge1\), \(L\) is bounded above and \((H,L)=(1,0)\) at empty.
+At every nonempty state they satisfy
+\begin{equation}\label{gain:bell}
+ \lambda\E_p H'\le H,\qquad L\le\E_p[o-c+L']
+\end{equation}
+conditionally on the past. On the first step from empty,
+\[
+ \lambda\E_p H'\le C,\qquad C=\frac{12227752759}{11500000000}.
+\]
+A single rational-valued function \(F\) of the \mbox{coarse state}
+satisfies \(F(\varnothing)=0\) and \(F(s)\le L\) along the process.
+\end{lemma}
+
+\begin{proof}
+Appendix~\ref{gain:rows} describes a table of 546 coarse multisets and
+two rational columns \(H_i,L_i\). We represent a state by a row \(i\)
+and a nonnegative excess \(e\) of additional mixed bins; positive excess
+is allowed only on a row with exactly eight mixed bins, which we call
+saturated. Begin at the empty row. If \(e=0\), choose for the actual
+move a successor representation satisfying \emph{both} column bounds
+in the appendix. A representation with the correct multiset alone
+need not do. On saturated rows we also check that the successor with
+one mixed bin added has a saturated representation.
+
+To see why this covers arbitrary excess, project the actual move onto
+the coarse keys before removing the \(e>0\) extra copies. We do not
+remove any bins from the exact BF run. Every coarse key present is
+still present, and the coarse rules for a permitted destination depend
+only on which keys are present. In particular a
+selection of \(M\) can still be made. The same move on the row gives
+the same opening bit and a successor to which exactly \(e\) copies must
+be restored. Use the checked representation for one restored copy and
+add \(e-1\) to its excess. This includes a decrease from nine mixed bins
+to eight: in that case the new excess is zero. When there is a choice,
+take the first witness satisfying the required tests. The row process
+then depends only on the observed history.
+
+With positive excess take the two functions in \eqref{gain:high}.
+With zero excess take
+\[
+ H=\min\{H_i,H_{\rm hi}(s)\},\qquad
+ L=\max\{L_i,L_{\rm hi}(s)\}.
+\]
+The row inequalities bound the expectation using the raw destination
+columns at zero excess and \eqref{gain:high} otherwise. Replacing these
+destination values by \(H',L'\) can only improve the bounds. Likewise,
+when \(q>0\) the drift inequalities hold with \(H',L'\) in place of the
+high functions at the destination. Hence both choices in each extremum
+are valid at the source. When \(q=0\) the checked bounds on the row
+columns ensure the extrema select those columns. This also gives the
+empty values and the separate first-step bound. The upper bound on \(L\)
+follows from finiteness of the table and the negative slope in
+\eqref{gain:high}.
+
+For \(q\ge8\) settle at \(F=L_{\rm hi}\). With positive excess this equals
+\(L\); with zero excess it is at most \(\max\{L_i,L_{\rm hi}\}=L\).
+In particular, at exactly eight mixed bins the row is saturated and the
+excess must be zero, since positive excess already requires eight
+copies in the row. The settlement is nevertheless linear.
+For \(q<8\) use the fixed lookup of Appendix~\ref{gain:rows}. There is then
+no excess, and the lookup is checked against every row to be at most
+\(L_i\), with value zero at empty. This removes even the choice of a
+representative from the terminal payment.
+\end{proof}
+
+\newpage
+\subsection{One payment at the stopping time}
+
+Write \(s_t\) for the coarse state after \(t\) steps, \(o_t\) for the
+opening indicator on step \(t\), and \(Y_t=\sum_{j=1}^t(o_j-c)\).
+In this argument subscripts on the potentials denote time rather than
+table rows. Starting with the compulsory step and applying \eqref{gain:bell} until
+return gives, for \(n\ge1\),
+\[
+ \E_p\lambda^{T\wedge n}
+ \le \E_p\bigl[\lambda^{T\wedge n}H_{T\wedge n}\bigr]\le C.
+\]
+Monotone convergence gives almost sure return and the asserted moment
+bound. In particular \(\E_p T\le100(C-1)<6.33\).
+
+We stop the exact calculation when either the time horizon or the
+number of layer indices to be stored becomes too large. Let \(J(s)\)
+count mixed bins, outer pairs and outer singletons, once per bin even
+when several keys have the same layer. Using the first applicable
+stopping condition, define
+\begin{equation}\label{gain:cut}
+ \tau=\min\{T,22,\inf\{t\ge1:J(s_t)>3\}\},\qquad
+ W=Y_\tau+F(s_\tau).
+\end{equation}
+Both the charge and any opening on the triggering arrival are included
+in \(Y_\tau\). For example, consider the word
+\[
+ D_0,A_0,\ D_1,A_1,\ D_2,A_2,\ D_3\ \big|\ A_3,\ A_0,A_1,A_2,A_3 .
+\]
+Each of the first three pairs leaves a mixed bin whose residual capacity
+is exactly the size of its \(A\)-item. The next layer is too large to
+use it. At the bar there are three mixed bins and a singleton, so the
+fourth opening triggers the cutoff at time seven. In this continuation
+all four bins are completed without another opening. The prefix gain
+\(4-7c\) is positive, while the cycle gain \(4-12c\) is negative.
+
+For the unseen continuation we use \(F\) just once. The second inequality
+of~\eqref{gain:bell} says that the conditional mean of \(Y_{t+1}+L_{t+1}\)
+is at least \(Y_t+L_t\) while the cycle is in progress. For \(n\ge22\),
+sum these increments on the events \(\{\tau\le t<T\}\) for \(t<n\).
+Each event is determined by time \(t\), so the expectations telescope:
+\[
+ \E_p W\le\E_p[Y_\tau+L_\tau]
+ \le\E_p[Y_{T\wedge n}+L_{T\wedge n}].
+\]
+On \(T\le n\) the final expression inside the expectation is \(G-cT\).
+On \(T>n\) it is bounded above by \(n+C_L\) for a constant \(C_L\),
+and this event has probability at most \(C\lambda^{-n}\). Thus the contribution on \(T>n\) has nonpositive limit superior.
+On \(T\le n\) we can use dominated convergence since \(|G-cT|\le T\)
+and \(\E_p T<\infty\). This gives
+\begin{equation}\label{gain:compare}
+ \E_p W\le\E_p(G-cT).
+\end{equation}
+The bound is on the mean, not on each realized continuation. The
+exponential tail justifies discarding the residual term as \(n\) tends
+to infinity. It does not justify setting the continuation to zero at
+the fixed cutoff \(\tau\).
+
+\filbreak
+\subsection{Interpolation in the reciprocal layer count}
+
+It remains to evaluate the mean of \(W\) on the 256-layer instance.
+Its short horizon lets us replace this single large calculation by
+several smaller ones. For \(1\le d\le256\), keep the capacity, offsets
+and class probabilities fixed but draw each outer layer independently
+and uniformly from \(0,\ldots,d-1\). Let \(w_d\) be the expectation of the
+stopped gain \(W\) in~\eqref{gain:cut} under this law. Use exactly the
+same stopping rule and the same function \(F\) at every \(d\). We need
+\(F\) to bound the true continuation only at \(d=256\).
+
+\begin{lemma}\label{gain:poly}
+There is a polynomial \(P\in\mathbb Q[z]\) of degree at most \(21\)
+such that \(w_d=P(1/d)\).
+\end{lemma}
+
+\begin{proof}
+Sample all 22 letters, including an unused suffix if necessary, and fix
+the word of six classes. In any assignment of layers, relabel the used
+layers by a strictly increasing map. The tests of Lemma~\ref{gain:keys}
+commute with this map: they compare two layers, take the larger of two
+layers, or use only inner offsets. In particular the least compatible
+mixed layer maps to the least compatible mixed layer. Induction on the
+prefix length now gives corresponding key multisets and identical
+opening bits. Erasing the layers gives identical coarse states at each
+time, hence the same stopping position and payment. This argument uses
+the exact choices, not an arbitrary path through the coarse transitions.
+
+Suppose there are \(u>0\) outer positions. A weak order on them with
+\(j\) distinct ranks specifies all equalities and strict comparisons,
+including those between the two outer classes. There are exactly
+\(\binom d j\) assignments with this weak order: choose the image and
+match its increasing enumeration to the ranks. Their conditional mass is
+\[
+ \frac{\binom d j}{d^u}
+ =\frac{z^{u-j}}{j!}\prod_{i=1}^{j-1}(1-iz),\qquad z=1/d.
+\]
+This vanishes also for \(d<j\) and has degree at most \(u-1\). Multiply
+by the common score, sum over weak orders, and average over class words
+with their fixed probabilities. Words without outer positions contribute
+constants, and \(u\le22\).
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:gain}]
+By interpolation at the distinct reciprocals,
+\[
+ \E_p W=P(1/256)=\sum_{d=1}^{22}\omega_d w_d,\qquad
+ \omega_d=\prod_{\substack{1\le j\le22\\j\ne d}}
+ \frac{1/256-1/j}{1/d-1/j}.
+\]
+The 22 nodes suffice because the degree bound concerns the stopped
+statistic, not the return time or the full-cycle gain. Since \(1/256\)
+lies below every node, the denominator in \(\omega_d\) has \(d-1\)
+negative factors, while the numerator has 21. Thus the signs alternate.
+At a negative weight, replacing \(w_d\) by a lower bound would increase
+the corresponding term. Appendix~\ref{gain:rec} gives the recurrence
+for the exact node values. Only after multiplying by the signed weights
+do we round down, as in Appendix~\ref{gain:arith}, obtaining
+\[
+ \E_p W\ge\frac{2589796947162}{10^{18}}>\frac{258979}{10^{11}}.
+\]
+The strict comparison leaves \(6947162\) units of \(10^{-18}\).
+Together with~\eqref{gain:compare} and the moment bound above this
+proves Proposition~\ref{prop:gain}, completing the proof of
+Theorem~\ref{thm:lower}.
+\end{proof}

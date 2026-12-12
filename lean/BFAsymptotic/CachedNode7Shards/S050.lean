@@ -1,0 +1,23 @@
+import BFAsymptotic.CachedNode7Shards.Base
+
+namespace BFAsymptotic.ExactNode.CachedNode7
+open TierKey Bellman
+
+set_option maxRecDepth 10000
+set_option maxHeartbeats 12000000
+
+private theorem block_400 : block 400 = true := by decide +kernel
+private theorem block_401 : block 401 = true := by decide +kernel
+private theorem block_402 : block 402 = true := by decide +kernel
+private theorem block_403 : block 403 = true := by decide +kernel
+
+theorem checked_S050 (b : ℕ) (hl : 400 ≤ b) (hh : b < 408) : b < 404 → block b = true := by
+  intro hfinite
+  have h : b = 400 ∨ b = 401 ∨ b = 402 ∨ b = 403 := by omega
+  rcases h with rfl | rfl | rfl | rfl
+  · exact block_400
+  · exact block_401
+  · exact block_402
+  · exact block_403
+
+end BFAsymptotic.ExactNode.CachedNode7

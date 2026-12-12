@@ -1,0 +1,150 @@
+\section{Estimates for the warm-start argument}\label{app:warm}
+
+\subsection{Thresholds for pairs of trials}
+
+In a comparison between consecutive batches of trials all supply slots
+are released before the first demand. There are \(g\) slots of widths
+in \([0,1)\), since a trial width is one minus two positive small sizes.
+Only unreserved small demands are eligible. For \(0\le z\le1\) let
+\(A(z)\) count slots of width at least \(z\) and \(T(z)\) eligible demands
+of size strictly less than \(z\). The maximum matching size is
+\[
+ M=\min\left\{g,\inf_{0\le z\le1}\bigl(A(z)+T(z)\bigr)\right\}.
+\]
+Indeed, each matched edge meets one of these two sets. Conversely, by
+Hall's theorem the maximum size is the minimum, over subsets of demands,
+of the number of neighbors plus the number of demands outside the
+subset. This version follows by adjoining universal supply vertices
+until all demands can be matched. For a nonempty subset take its least
+size as \(z\): its neighbors number \(A(z)\) and at least \(T(z)\)
+demands lie outside. For the empty subset use \(z=1\): \(A(1)=0\) and
+\(T(1)\) counts all demands. In particular an exact fit belongs on
+the supply side of the threshold.
+
+For completeness, if \(n_0\) independent observations have common real
+law and \(N(C)\) counts those in a lower half-line \(C\), then
+\[
+ \E\sup_C |N(C)-\E N(C)|\le 4\sqrt{n_0}.
+\]
+Indeed, replacing the mean by the count of an independent copy inside
+the supremum gives an upper bound by conditional Jensen. Independently
+swapping each observation with its copy preserves the joint law, so
+the difference of counts can equivalently be formed with independent
+uniform signs on the paired differences. By the triangle inequality
+it suffices to bound twice the expected supremum of the absolute signed
+count in one sample. Conditional on the observations, sort them, with
+ties settled before drawing the signs. Every half-line selects a prefix,
+so the supremum is bounded by the absolute maximum of the partial sums
+of independent signs. Doob's \(L^2\) maximal inequality bounds its
+second moment by \(4n_0\), proving the claim for both open and closed
+half-lines.
+
+Apply the count bound to the negatives of the \(g\) independent widths
+and to the \(2g\) independent sizes in the next batch, giving reserved
+labels a sentinel size of two. With the remaining stock fixed,
+\[
+ \E A(z)=g\Pr(Y_1+Y_2\le1-z),\qquad \E T(z)=2gG_r(z),
+\]
+where \(Y_1,Y_2\) have independent law \(F_r\). In particular
+\(g\kappa_r\le\E A(z)+\E T(z)\) for every \(z\), and \(g\kappa_r\le g\).
+Taking the worst deviations before minimizing, we get
+\[
+ \pos{g\kappa_r-M}\le \sup_z|A(z)-\E A(z)|+\sup_z|T(z)-\E T(z)|.
+\]
+Consequently
+\[
+ \E\pos{g\kappa_r-M}\le4\sqrt g+4\sqrt{2g}\le25\sqrt g.
+\]
+This calculation uses the completed list of independent observations
+at fixed indices, without conditioning on the batches occurring in the
+actual run.
+
+\subsection{Changing stocks and summing the errors}
+
+Let \(p=s/m\), and let \(p_r\) be the regular small fraction in the
+remaining stock at a deterministic block start. Write \(F(z),F_r(z)\)
+for the closed distribution functions of the corresponding small sizes.
+Define
+\[
+ \Delta_r=\sup_{0\le z\le1}|p_rF_r(z)-pF(z)|,\qquad
+ \Delta'_r=\sup_{0\le z\le1}|p_rG_r(z)-pG(z)|,
+\]
+interpreting both stock subdistributions as zero when \(p_r=0\).
+The first supremum controls \(|p_r-p|\) by taking \(z=1\). For positive
+\(p_r\), adding and subtracting the full-stock subdistribution gives
+\[
+ p_r\sup_z|F_r(z)-F(z)|\le2\Delta_r,\qquad
+ p_r\sup_{0\le z\le1}|G_r(z)-G(z)|\le\Delta'_r+\Delta_r.
+\]
+The first supremum can extend over the real line by the common support.
+In the probability of a sum below or equal to \(1-z\), replace the two
+coordinates one at a time. Conditioning on the unchanged coordinate
+bounds each difference by the first distribution distance. Taking the
+infimum and capping at one cannot increase a uniform difference, hence
+\[
+ p_r|\kappa_r-\kappa|\le6\Delta_r+2\Delta'_r.
+\]
+This holds also at zero mass. Conditional on the full prefix, each
+counted completion uses two distinct small arrivals in the block, so
+\(2\bar c_j\le Hp_r\) by uniform sampling without replacement.
+
+Before revealing that prefix the stock is a uniform \(r\)-subset.
+Sort the full population by size with large labels sent to two, and
+for the second ordering send reserved labels there as well. Both
+suprema are bounded by normalized prefix deviations in these fixed
+orders, so Lemma~\ref{lem:rank} gives expectations at most
+\(9/\sqrt r\) each. With \(r=m-jH\) in the summand we obtain
+\[
+ \sum_{j<J_0}\E\bigl[|\kappa_r-\kappa|\bar c_j\bigr]
+ \le36\sum_{j<J_0}\frac H{\sqrt{m-jH}}
+ \le36\sqrt H\sum_{\nu=1}^{J_0}\nu^{-1/2}\le72\sqrt m,
+\]
+using \(\nu^{-1/2}\le2(\sqrt{\nu}-\sqrt{\nu-1})\). No lower bound on the
+fraction of small labels is required.
+
+\subsection{The coefficient and the finite error}
+
+For the comparison with~\eqref{eq:warm-target}, normalize the numbers
+of offline pairs and triples by the small-item count: put \(A=a/s\),
+\(y=b/s\). Then \(A+3y\le1\) and \(y\ge0\). We show
+\[
+ 7A+13y-3\le10\max\left\{A,\frac{A+3y^2}{2+3y^2}\right\}.
+\]
+If \(13y-3\le3A\), the first term suffices. Otherwise, after clearing
+the denominator of the second term it suffices to prove
+\[
+ Q=6-26y+39y^2-39y^3-(4+21y^2)A\ge0.
+\]
+The two upper bounds \((13y-3)/3\) and \(1-3y\) on \(A\) cross at
+\(y_0=3/11\). For \(0\le y\le y_0\), substitution of the first gives
+\[
+ 3Q\ge\frac{30}{1331}+(y_0-y)
+ \bigl[130-180(y+y_0)+390(y^2+yy_0+y_0^2)\bigr]>0,
+\]
+since \(360y_0<130\). For \(z=y-y_0\ge0\), the second gives
+\[
+ Q\ge 2-14y+18y^2+24y^3
+ =\frac{10}{1331}+\frac{142}{121}z+\frac{414}{11}z^2+24z^3>0.
+\]
+Multiplying the comparison by \(s/10\) gives the bound used in
+Section~\ref{sec:warm}.
+
+Finally, with the choices of \(H,g\) there, \(m\ge1\),
+\(H\le2m^{3/8}\), \(g\le2H^{2/3}\), and \(J_0\le m/H\). Thus the batch
+cost in \eqref{eq:warm-error} satisfies
+\[
+ J_0\bigl(2g+25\lfloor H/g\rfloor\sqrt g\bigr)
+ \le29mH^{-1/3}\le29m^{7/8}.
+\]
+The two collision charges together are at most
+\[
+ 2H^2(1+\log m)\le72m^{7/8},
+\]
+by \(\log m\le8m^{1/8}\). The stock error is at most \(72m^{7/8}\),
+\(e_X\le40m^{7/8}\) by \eqref{eq:warm-ls}, and
+\(2J_0+H+2\le6m^{7/8}\) since \(J_0\le m^{5/8}\). In particular
+\[
+ e_X+e_Z+J_0+2\le(29+72+72+40+6)m^{7/8}
+ \le272(1+m^{7/8}),
+\]
+which suffices even before division by two.

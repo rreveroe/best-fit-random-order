@@ -1,0 +1,442 @@
+\clearpage
+\section{The absolute random-order ratio}\label{sec:absolute}
+
+\begin{theorem}\label{thm:absolute}
+The absolute random-order ratio of Best Fit satisfies \(R\le34/21\).
+\end{theorem}
+
+We return to Proposition~\ref{prop:constant-error}. The proof here uses
+no estimate from Section~\ref{sec:threshold}.
+D\'osa and Sgall~\cite[Theorems 3.1 and 4.13 in the extended version]{DS}
+proved that on every order
+\begin{equation}\label{eq:cap}
+ B\le C_k:=\lfloor17k/10\rfloor,
+\end{equation}
+and that equality is possible at every optimum. Equal loads cause no
+ambiguity in applying this result: choosing either of two equally full
+bins produces the same multiset of loads, and the future bin count
+depends only on that multiset. We use the integer bound on the original
+orders, without rearranging items before taking expectations.
+
+For \(k\ge15\) Proposition~\ref{prop:constant-error} gives a ratio at
+most \(97/60\). Among the remaining layers, five are settled by rounding
+in~\eqref{eq:cap}. For example, five optimal bins allow at most eight
+BF bins on any order. Six optimal bins allow ten, and \(10/6\) is too
+large. Every order avoiding the tenth bin saves at least one whole bin.
+It will suffice to find a fraction \(2/7\) of such orders, since then
+\[
+ \frac{\E B}{6}\le\frac{9+\Pr(B=10)}{6}
+ \le\frac{9+5/7}{6}=\frac{34}{21}.
+\]
+The fraction \(2/7\) comes from a counting argument with at most six
+downward steps. This is how the constant in our proof arises; it does
+not establish that the six-bin layer is extremal. At eight bins the
+same argument needs only \(\Pr(B=13)\le20/21\). We treat the two layers
+together because both satisfy \(C_k=3k/2+1\).
+
+Table~\ref{tab:scales} shows the remaining cases. Appendix~\ref{app:three}
+handles three optimal bins by identifying orders on which the fifth bin
+cannot open. For nine through fourteen bins we use a convex bound on
+the indicator of reaching \(C_k\).
+
+\begin{table}[htbp]
+\centering
+\caption{Bounds on the expected ratio used in the proof. Only the first
+row uses a bound on every order without an averaging argument.}
+\label{tab:scales}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Optimum \(k\) & Upper bound on \(\E B/k\) & Reason \\
+\midrule
+\(1,2,4,5,7\) & \(1,3/2,3/2,8/5,11/7\), respectively & \eqref{eq:cap} \\
+\(3\) & \(8/5\) & Lemma~\ref{lem:three} \\
+\(6,8\) & \(34/21\) & \eqref{eq:nonfull}, \eqref{eq:full-prob} \\
+\(9\le k\le14\) & \(809/500\) & Lemma~\ref{lem:middle} \\
+\(k\ge15\) & \(3/2+7/(4k)\le97/60\) & Proposition~\ref{prop:constant-error} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Two cuts on a circle}
+
+Take \(k\in\{6,8\}\) and set \(q=1/3\). Recall that \(b\) counts the old
+bins at the cut, \(I_o\) is the subsequent price placed in those bins,
+and \(\delta\) is the possible half-unit deficit of a new singleton.
+Suppose first that \(P<3k/2\). Reaching \(C_k\) requires \(B>1+P\), which
+rules out an empty cut. If \(I_o\ge\delta\), then~\eqref{eq:balance} requires
+at least two old bins. Pair the destination of the cut item with any
+other old bin. Their combined load exceeds one, and the remaining
+\(b-2\) bins each have load greater than \(2/3\) by Lemma~\ref{lem:balance}.
+Thus \(V_f>1+2(b-2)/3\). If \(I_o<\delta\), then~\eqref{eq:unpaid} gives
+\(V_f>1/2+2(b-1)/3\). In the first case
+\(b-I_o+\delta<3V_f/2+1/2\), and in the second it is less than
+\(3V_f/2+3/4\). Hence
+\begin{equation}\label{eq:third-peak}
+ B=C_k\quad\Longrightarrow\quad B<P+\mathcal M_{3/2}+3/4.
+\end{equation}
+
+Reaching the last bin consequently requires a large upward excursion.
+The scores \(3x_i/2-w_{1/3}(x_i)\) have sum at most \(\Delta\). If this
+sum is positive, deduct it proportionally from the positive entries
+before shuffling. The adjusted scores have nonpositive sum. Since no
+prefix loses more than \(\Delta\), the adjusted maximum is at least
+\(\mathcal M_{3/2}-\Delta\). By~\eqref{eq:third-peak} this exceeds \(1/4\)
+when \(B=C_k=1+P+\Delta\). Only large items can give negative scores,
+each of magnitude less than \(1/4\). There are at most \(k\) such items.
+This makes it profitable to count the gaps between downward steps,
+regardless of how many free items occur in those gaps.
+
+\begin{lemma}\label{lem:circle}
+Let a labeled list of real scores have nonpositive sum and \(m\ge1\)
+negative entries, each at least \(-d\), where \(d>0\). In a uniform
+permutation, the probability that every prefix sum is at most \(d\)
+is at least \(2/(m+1)\).
+\end{lemma}
+\begin{proof}
+Add a distinguished label of score \(-d\). Arrange the \(N=m+1\) negative
+labels in numbered positions on a circle. Before each negative label
+place an ordered string of nonnegative labels, possibly empty, using
+all such labels exactly once. Starting just after the distinguished
+label, read around the circle and omit that label. The resulting linear
+order, together with the position of the distinguished label, determines
+the arrangement: split the order at the negative labels to recover the
+\(N\) strings. Each linear order thus has exactly \(N\) preimages, even
+when some strings are empty. Call an arrangement good if the linear
+order obtained this way has maximum prefix sum at most \(d\).
+
+Hold the numbered strings fixed and vary the assignment of the negative
+labels. For one assignment write \(H_i\) for the height just before
+negative step \(i\), extending the walk periodically, and \(d_i\) for
+that step's magnitude. The net drop \(D\) per turn is at least \(d\),
+so \(H_{i+N}=H_i-D\). We seek positions whose height is at least that
+of every one of the next \(N-1\) positions. A maximizer \(i\) in the
+first turn has this property, since heights in the next turn are lower
+by \(D\). Choose a maximizer \(j\) among \(i+1,\ldots,i+N-1\). Then
+\[
+ H_j\ge H_{i+1}\ge H_i-d_i\ge H_i-D=H_{i+N}.
+\]
+Between \(j\) and \(i+N\) no height exceeds \(H_j\), by the choice of
+\(j\). Beyond \(i+N\), the heights through \(j+N-1\) repeat heights at
+most \(H_j\), diminished by \(D\). So \(j\) has the same property.
+The positions \(i,j\) are distinct on the circle even if \(H_i=H_j\).
+
+For either position \(a\), start just after its negative step, at height
+\(H_a-d_a\), and stop just before that step recurs. The maximum rise
+from the starting height is at most \(d_a\): each nonnegative string
+attains its maximum at its end. Now swap the distinguished label into
+position \(a\). In comparing the two linear orders we start just after
+\(a\) and omit its step both times. If the two positions differ, the step at the former
+distinguished position changes by \(d-d_a\ge0\), possibly zero. All
+other steps in the linear order are unchanged. If the distinguished
+label was already at \(a\), nothing changes. In either case every prefix
+sum of the new linear order is at most \(d\).
+
+Each assignment gives at least two choices of \(a\). In the resulting
+good assignment the distinguished label identifies \(a\), and its former
+position suffices to undo the swap. Thus each good assignment has at
+most \(N\) preimages, counting the choice of \(a\). The fraction of good
+assignments is at least \(2/N\) for each fixed collection of strings,
+and the same bound holds for uniform linear orders.
+\end{proof}
+
+If there are no negative scores after the reduction, all scores are
+zero. Otherwise apply Lemma~\ref{lem:circle} with \(d=1/4\).
+In either case at least \(2/(k+1)\) of the orders cannot reach the
+integer bound. We have proved
+\begin{equation}\label{eq:nonfull}
+ \Pr(B=C_k)\le1-\frac{2}{k+1},\qquad
+ \E B\le C_k-\frac{2}{k+1}
+ \quad (k=6,8;\ P<3k/2).
+\end{equation}
+The distinguished step is a counting device; it never enters BF.
+
+\subsection{The full-price case}
+
+When \(P=3k/2\), an order attaining \(C_k\) has \(B=1+P\). We can no
+longer use \(B>1+P\) to deduce~\eqref{eq:third-peak}. Instead we use
+the fact that every bin in an optimal packing has full price.
+
+At \(q=1/3\) three medium items cannot fit together. Each optimal bin
+therefore contains a large item \(L_i\) and a medium item \(M_i\), and
+each large item is smaller than \(2/3\). Number the pairs from \(1\) to
+\(k\) in nonincreasing order of large-item size, breaking ties before
+the shuffle. Since \(M_i\) fits with \(L_i\),
+\begin{equation}\label{eq:rank-fit}
+ i\le j\quad\Longrightarrow\quad M_i\text{ fits with }L_j .
+\end{equation}
+The converse may fail. We keep the cutoff \(q=1/3\), but can choose
+the volume coefficient in~\eqref{eq:price-peak} to fit the loads in
+this case. We use the following coefficient and target height:
+\[
+ (r,H)=
+ \begin{cases}
+ (4/3,1/3), & k=6,\\
+ (18/13,9/26), & k=8.
+ \end{cases}
+\]
+On orders with \(\mathcal M_r\ge H\), the quotient \(\mathcal M_r/H\)
+covers the indicator of \(B=C_k\). If BF reaches \(C_k\) with a smaller
+maximum, we will show that the prefix through the cut contains at most
+three positive-price labels.
+
+Suppose \(B=C_k=P+1\). The cut is nonempty, and~\eqref{eq:balance}
+now gives the identity
+\begin{equation}\label{eq:full-balance}
+ P_f+I_o+F/2=b-1+\delta.
+\end{equation}
+In each optimal bin the large and medium items together occupy more
+than \(1/2+1/3=5/6\), leaving less than \(1/6\) for all its free items.
+In particular the cut item, which is free, has size \(z<1/6\).
+Every old bin except the destination rejected the cut item. By
+Lemma~\ref{lem:balance}, each such bin has load strictly greater
+than \(1-z\), hence greater than \(5/6\), at the cut.
+
+For \(b\ge2\), pair the destination with another old bin when
+\(I_o\ge\delta\), and use~\eqref{eq:unpaid} otherwise. Together with
+\eqref{eq:full-balance} this gives
+\[
+\begin{array}{c|cc}
+ & \text{lower bound on } V_f\ \text{(strict)} & \text{upper bound on }P_f\\ \hline
+ I_o\ge\delta & 1+5(b-2)/6 & b-1\\
+ I_o<\delta & 1/2+5(b-1)/6 & b-1/2
+\end{array}
+\]
+Substitute these bounds in \(\mathcal M_r\ge rV_f-P_f\). With eight optimal bins
+the two bounds at \(b=2\) are \(5/13\) and \(9/26\), and both increase
+with \(b\). With six optimal bins they give, respectively,
+\[
+ \mathcal M_r>\frac13+\frac{b-2}{9},\qquad
+ \mathcal M_r>\frac5{18}+\frac{b-2}{9}.
+\]
+Thus if \(\mathcal M_r<H\) and \(b\ge2\), only the second case at
+\(k=6,b=2\) remains. Here \(P_f\le3/2\), and any smaller price would
+raise the lower bound on \(\mathcal M_r\) by at least \(1/2\), since
+prices come in half units. Hence \(P_f=3/2\). Equation~\eqref{eq:full-balance}
+forces \(I_o=F=0\) and \(\delta=1/2\). The positive-price labels in the
+prefix are a large item and a medium item in either order, or three
+medium items.
+
+Now suppose \(b=1\), still with \(B=C_k\) and \(\mathcal M_r<H\).
+Consider the first positive-price item in the entire run.
+If it does not go into the sole old bin, it must arrive after the cut
+and open a new bin. The preceding items are all free and their volume
+exceeds \(1/3\), since the old bin rejects an item smaller than \(2/3\).
+This would give \(\mathcal M_r>r/3>H\). The item therefore goes into
+the old bin. By~\eqref{eq:full-balance}, \(P_f+I_o\le1/2\). This single
+item exhausts that allowance, so it must be medium, \(F=0\) and
+\(\delta=1/2\). We resume the analysis at the later of this placement
+and the cut. All other positive-price items are still to come.
+
+In both exceptions we start with no new bins and no further
+positive-price arrivals going to the old bins. Each subsequent large
+item must open a bin: it cannot fit with another large item, and
+joining a medium item would contradict \(F=0\). If a medium opens a
+bin it must wait alone. A free item cannot join it while its load is
+at most \(1/2\), by the choice of the cut. Two earlier medium items in
+one bin leave less than \(1/3\) free, so a third cannot join them.
+The next medium fits with the waiting item,
+and every alternative placement in an existing bin would add price to
+an old bin or create a full-price new bin. Thus the medium arrivals
+alternate between opening a bin and joining the waiting item.
+
+We can test these restrictions on the entire projected order of the
+\(2k\) positive-price labels. Skip the prescribed prefix and start with
+no medium waiting. On reading a medium, record its index if none is
+waiting and clear the record otherwise. A large \(L_j\) leaves the
+record unchanged, but we reject the word if the waiting index is
+\(i\le j\), by~\eqref{eq:rank-fit}. No test is made at the end.
+We index the two six-bin events by their number of old bins, and
+write \(E_8\) for the sole eight-bin event.
+For \(k=8\), let \(E_8\) require that the first positive-price label be
+medium and that the test accept the word starting at the second label.
+For \(k=6\), let \(E_2\) require one of the prefixes from the two-old-bin
+case and acceptance of the remaining word. The one-old-bin case at six
+allows a further restriction.
+
+\begin{lemma}\label{lem:protect}
+Suppose \(k=6\), \(P=9\), \(b=1\), \(B=10\) and \(\mathcal M_{4/3}<1/3\),
+with cutoff \(q=1/3\). If at least three large labels of smaller index
+precede \(L_j\), every later medium label has index greater than \(j\).
+\end{lemma}
+\begin{proof}
+In this branch each of the six large items opens a new bin. From then
+on that bin can receive only free items: a second large item cannot fit,
+and a medium item would give the bin price \(3/2\), contradicting \(F=0\).
+Call such a bin \emph{clean} until it receives its first free item.
+
+No three of these bins can simultaneously reject the same free item.
+To see this, let \(d_i=1-x(L_i)\) be the residual capacity just after
+\(L_i\) opens its bin. The six medium items have total size greater than
+two, so the total volume of free items is less than \(\sum_{i=1}^6 d_i-2\).
+If three bins indexed by \(A\) reject a free item of size \(z\), each
+has already received more than \(d_i-z\) in free items. Since \(z<1/6\)
+and each of the other three \(d_i\)'s is less than \(1/2\), these three
+bins alone would have received more free volume than is available:
+\[
+ \sum_{i\in A}(d_i-z)>\sum_{i\in A}d_i-\tfrac12
+                  >\sum_{i=1}^6 d_i-2.
+\]
+
+Consider the bin opened by \(L_j\) and the bins opened by three earlier
+large items of smaller index. At every subsequent step, at least one
+of the four must be clean and have load \(x(L_j)\). Otherwise consider the first loss of this property, when a free item
+reaches the last such clean bin. Just before its placement,
+each of the other three bins is strictly fuller. Its opening item was
+larger, or it had the same size and the bin has already received a free
+item. BF could choose the last clean bin only if all three rejected the
+arrival, which we have ruled out. With ties, the guarantee concerns the
+size of the opening item, not its label.
+
+A later \(M_i\) with \(i\le j\) would fit in this clean bin. It could
+neither open a new bin nor join a waiting medium in preference to the
+strictly fuller clean bin. This contradicts the waiting rule.
+\end{proof}
+
+\filbreak
+To obtain \(E_1\), skip an initial medium as for \(E_8\), then apply the
+waiting test and reject any medium violating Lemma~\ref{lem:protect}.
+The tests are only necessary conditions for their respective exceptions.
+In particular, on a run in the two-old-bin exception at six, we already
+have \(\mathcal M_{4/3}>5/18\). Thus \(3\mathcal M_{4/3}\) covers more
+than \(5/6\) of the indicator, leaving at most \(1/6\) to be charged to
+\(E_2\). Combining the high and low maxima gives, for full-price inputs,
+\begin{equation}\label{eq:indicators}
+\begin{aligned}
+ \ind_{\{B=10\}}&\le3\mathcal M_{4/3}+\ind_{E_1}+\tfrac16\ind_{E_2} && (k=6),\\
+ \ind_{\{B=13\}}&\le(26/9)\mathcal M_{18/13}+\ind_{E_8} && (k=8).
+\end{aligned}
+\end{equation}
+The implication runs from the exceptional BF trajectory to \(E_2\);
+passing the test alone gives no such lower bound on the maximum.
+
+\subsection{Comparing the maxima}
+
+The tests in~\eqref{eq:indicators} involve at most sixteen labels, but
+\(\mathcal M_r\) can still involve arbitrarily many free items. We can
+bound its mean using just three scores for each optimal bin. The reason
+is that the mean maximum is a symmetric convex function of the scores.
+For nine through fourteen bins we will use the same comparison after
+applying a positive part. Write \(\mathcal M_k(p,a,b)\) for the maximum
+prefix sum, including zero, in a uniform order of \(k\) copies of each
+of \(p,a,b\).
+
+\begin{lemma}\label{lem:convex-row}
+Suppose a list \(y\) is grouped into \(k\) rows, each with sum \(p+a+b\),
+minimum at least \(a\), and sum of positive entries at most \(p\), where
+\(p\ge0\) and \(a\le b\le0\). For any nondecreasing convex function
+\(\phi\),
+\[
+ \E\phi(\mathcal M(y))\le\E\phi(\mathcal M_k(p,a,b)).
+\]
+\end{lemma}
+\begin{proof}
+Pad each row with zeros to length at least three. Sort the row in
+nonincreasing order. Any nonempty prefix omitting at least two entries
+has sum at most \(p\); a prefix omitting one has sum at most \(p+b\), since the
+last entry is at least \(a\). These bounds are the corresponding prefix
+sums of \((p,0,\ldots,0,b,a)\), and the two totals agree.
+
+To maximize a linear functional over permutations of the row, align
+the largest scores with its largest coefficients. In this order,
+summation by parts writes the value as the sum of a fixed multiple of
+the total and a nonnegative linear combination of the proper prefix
+sums. Replacing the row by the comparison row therefore cannot decrease
+this maximum. By separation, the original row belongs to the convex
+hull of permutations of the comparison row. Taking products of the
+coefficients of the rowwise convex combinations gives the same
+conclusion for the concatenated list.
+
+For each order the maximum is convex in the scores, since it is a
+maximum of linear functions. Composing with \(\phi\) preserves convexity,
+and averaging over all orders makes the functional symmetric. The
+convex combination therefore gives the claimed inequality. Zeros can be
+deleted at either end of the comparison by Lemma~\ref{lem:projection}:
+they merely repeat a height in the walk.
+\end{proof}
+
+In the full-price case, take a large item of size \(l\) and its medium
+partner of size \(m\). In each row add a comparison label with score
+\(r\) times the unused volume. It can only increase the maximum under
+the projection coupling of Lemma~\ref{lem:projection}. Now the sum is
+\(r-3/2\), and the two items contribute \(rl-1\le0\) and \(rm-1/2\),
+both at least \(r/2-1\). The rest of the row contributes \(r(1-l-m)\)
+in nonnegative scores. If the medium score is nonpositive this is at
+most \(r/6\); otherwise the positive mass is \(r(1-l)-1/2\le r/6\),
+since \(r\le3/2\). Lemma~\ref{lem:convex-row} with \(\phi(x)=x\)
+therefore gives
+\[
+ \E \mathcal M_r\le \E\mathcal M_k(r/6,r/2-1,r/3-1/2).
+\]
+Appendix~\ref{app:finite} evaluates this mean and counts the orders
+passing the three tests. Taking expectations in~\eqref{eq:indicators}
+on the original shuffle yields
+\begin{equation}\label{eq:full-prob}
+\begin{aligned}
+ \Pr(B=10)&\le 3\cdot\frac{786629}{3675672}
+       +\frac{11923}{380160}+\frac16\cdot\frac{8491}{59400}<\frac57
+       &&(k=6),\\
+ \Pr(B=13)&\le \frac{26}{9}\cdot\frac{354313811}{1242945990}
+       +\frac{7472053}{129729600}<\frac{20}{21}
+       &&(k=8).
+\end{aligned}
+\end{equation}
+The counts refer to the whole projected word, without conditioning on
+its peak or on the number of old bins. No independence is needed.
+
+\begin{lemma}\label{lem:middle}
+For \(9\le k\le14\), the expected ratio is at most \(809/500\).
+\end{lemma}
+\begin{proof}
+Return to \(q=1/4\). For these six values, \(C_k>1+3k/2\).
+If \(B=C_k\), the cut cannot be empty. When \(I_o\ge\delta\) there
+are at least two old bins and \(V_f>1+3(b-2)/4\); otherwise
+\(V_f>1/2+3(b-1)/4\) by~\eqref{eq:unpaid}. Inserting these alternatives
+in~\eqref{eq:balance} gives \(B\le P+\mathcal M_{4/3}+5/6\) on this event.
+Consequently
+\[
+ B=C_k\quad\Longrightarrow\quad
+ 6\mathcal E_0\ge J_k:=6C_k-9k-5 .
+\]
+The indicator of a threshold crossing is not convex, so we cannot
+transfer its expectation by Lemma~\ref{lem:convex-row}. Instead take
+\(0\le u<J_k\). The convex function \((x-u)_+/(J_k-u)\) is at least
+one for \(x\ge J_k\). It therefore suffices to compare positive parts
+at the lower threshold \(u\).
+
+We construct comparison scores one optimal bin at a time. As above,
+add the unused volume times \(4/3\) to each row as a separate score.
+The row now has total \(d-1/6\), where \(d\) is its price shortfall.
+Reduce the positive scores by \(\min\{Q_+,d\}\), with \(Q_+\) computed
+after the addition, and insert the nonpositive score \(-(d-Q_+)_+\).
+The row sum is now \(-1/6\). The negative mass before this last
+insertion was at most \(1/2\), as in Lemma~\ref{lem:drift}; afterwards
+it is the larger of its old value and \(1/6\), since a nonzero insertion
+leaves no positive mass. Thus the positive mass is at most \(1/3\).
+Original negative scores are at least \(-1/3\) and the inserted score is
+at least \(-1/6\). Across all
+rows we have deducted exactly \(\Delta\) and added only nonnegative
+volume corrections. Lifting each original prefix as in the proof of
+Lemma~\ref{lem:drift} shows that the augmented maximum dominates
+\(\mathcal E_0\).
+
+After multiplication by six, each row has sum \(-1\), every entry is at
+least \(-2\), and the positive mass is at most two. These are exactly the
+conditions for comparison with \((2,-2,-1)\). Lemma~\ref{lem:convex-row}
+with \(\phi(x)=(x-u)_+\) and integrality below \(C_k\) now give
+\begin{equation}\label{eq:middle}
+ \E B\le C_k-1+\Pr(B=C_k)
+ \le C_k-1+\frac{\E\pos{\mathcal M_k(2,-2,-1)-u}}{J_k-u}.
+\end{equation}
+With \(u=J_k-2\), the six integer comparisons in
+Appendix~\ref{app:finite} give the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:absolute}]
+The rows of Table~\ref{tab:scales} cover all positive integers. In the
+third row, \eqref{eq:nonfull} gives respective bounds \(5/7\) and
+\(7/9\) on the probabilities of attaining \(C_k\) when the price is
+not full, and \eqref{eq:full-prob} handles full price. Thus on every
+layer each instance satisfies \(\E B/k\le34/21\). Taking the supremum
+within each layer and then over all layers proves the theorem.
+\end{proof}

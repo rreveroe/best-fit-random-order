@@ -1,0 +1,387 @@
+\section{An asymptotic upper bound of four thirds}\label{sec:upper}
+
+Just before an item of size at most \(1/4\) opens a bin, all existing
+bins are more than three quarters full. At that instant we can pay
+for every bin already open at a rate of \(4/3\) bins per unit volume.
+The trouble comes later. Even if no more items of size at most \(1/4\)
+open bins, they can still take space needed by larger items. We use a
+cut inspired by Kenyon~\cite{Kenyon} and Hebbar, Khan, and
+Sreenivas~\cite{HKS}, choosing a block boundary rather than an individual
+placement.
+
+Call the items of size greater than \(t=1/4\) the \emph{core} and the
+others \emph{fillers}. Write \(J\) for the core labels and \(N=|J|\).
+Imagine cutting the run after a fraction \(\lambda\) of the core has
+arrived. If the prefix contains about the same fraction of the volume,
+and the remaining core can be packed for its share of the offline cost,
+we can aim for the following leading terms:
+\begin{equation}\label{eq:ideal}
+ \frac43\lambda V+\frac{13}{10}(1-\lambda)\OPT(J).
+\end{equation}
+Since \(V\) and \(\OPT(J)\) are both at most \(k\), the two terms sum to
+at most \(4k/3\). Charging each part its own offline optimum would lose
+this property: two half-size items cost twice as much separately as
+together.
+
+Counting time in core arrivals keeps the number of steps under control:
+\(N\le4k\), whereas the number of fillers is unbounded at a fixed
+optimum. We use the original arrival order to track volume and the core
+order to apportion the offline cost. The cut must work on both clocks.
+To see what this requires, consider the cost of a block that we might
+include in the suffix.
+
+\subsection{The two costs of a block}
+
+For a set \(W\) of labels, let \(D(W)\) be the minimum number of bins
+in a packing satisfying the capacity constraint and the following
+additional restriction. A bin containing an item larger than \(1/2\)
+may contain at most one further item; every other bin may contain at
+most three items. Set \(D(\varnothing)=0\). Equivalently, give an item
+larger than \(1/2\) two places and any other item one place, with three
+places available per bin. On the core each item's number of places is
+strictly less than four times its size. Thus every feasible core bin
+uses at most three places, and \(D(J)=\OPT(J)\le k\).
+
+We need to bound openings in a block that starts with bins already in
+use. Some arrivals in the block will be treated as interventions, at a
+cost per item. Fix a schedule of \(m\) regular positions and at most
+\(u\) extra positions. The regular positions receive a uniform permutation
+of \(W\), where \(|W|=m\), and use BF.
+At an extra position one may do nothing, put an item into any feasible
+bin, or open a new bin for it. The rule, fixed before the permutation,
+may use the current packing and the regular labels revealed so far,
+but no future label. The rule must also be defined on histories with
+repeated regular labels, since we will compare sampling with and
+without replacement. A proposed illegal action on such a history can
+simply be skipped.
+
+\begin{lemma}[Warm start]\label{lem:warm}
+From any fixed finite list of initial loads in \([0,1]\), under any such
+schedule and rule, the number \(B_{\rm new}\) of bins opened satisfies
+\begin{equation}\label{eq:warm}
+ \E B_{\rm new}\le \frac{13}{10}D(W)+2u+272(1+m^{7/8}).
+\end{equation}
+\end{lemma}
+
+There is no term in~\eqref{eq:warm} for the number of initial bins.
+The proof in Section~\ref{sec:warm} uses both the space beside a single
+large item and the space left by a pair of smaller ones. For the leading
+term in~\eqref{eq:ideal}, what matters is that \(13/10\) is below \(4/3\).
+
+The lemma charges the cost of packing the labels of a block. We cannot
+simply add these offline costs. Instead, for a uniform sample of \(h\)
+core labels, draw whole bins from a rounded packing of \(J\) to supply
+slots for the sample. Grouping sizes by rank keeps the number of slot
+types small. The cost of rounding and of packing the items left without
+slots is bounded by the error in the next lemma.
+
+\begin{lemma}[Offline cost of a sample]\label{lem:block}
+For \(1\le h\le N\), let \(W\) consist of the core labels in any fixed
+\(h\) positions of the uniform core order. Then
+\begin{equation}\label{eq:overspend}
+ \E\pos{D(W)-\frac hN D(J)}\le 12(1+h^{2/3}).
+\end{equation}
+\end{lemma}
+
+We prove Lemma~\ref{lem:block} in Appendix~\ref{app:upper}. The positive
+part is inside the expectation. This lets us add the excesses over
+\emph{all} the blocks before deciding which blocks will belong to the
+suffix. A bound on the mean cost of a fixed block alone would not
+justify that choice.
+
+\subsection{Volume on the core clock}
+
+To use the volume term in~\eqref{eq:ideal}, we must compare the volume
+seen so far with the fraction of core labels seen so far. Since the cut
+is not fixed, we will use a bound valid at every arrival. For real
+scores \(a_i\) of sum zero, Appendix~\ref{app:upper} proves
+\begin{equation}\label{eq:bridge}
+ \E\max_{0\le j\le n}\left|\sum_{i=1}^j a_{\sigma(i)}\right|
+ \le 6\sqrt{3\sum_i a_i^2}.
+\end{equation}
+The same appendix bounds the expected supremum distance between the
+empirical distribution function of a uniform sample of \(r\ge1\) labels
+and that of the population by \(9/\sqrt r\). This will let us select a
+size threshold from the observed history.
+
+In the first \(j\) arrivals let \(V_j\) be the total volume, including
+fillers, and let \(N_j\) count only core items. If \(N\le4V/3\), we can
+simply allow one opening per core item after the last filler opening.
+Indeed, just before that filler arrives, say after \(j\) items, at most
+\(4V_j/3\) bins are open. Thus
+\[
+ B\le 4V_j/3+1+N-N_j=N+1+(4V_j/3-N_j).
+\]
+The expression in parentheses is the prefix sum of the scores
+\(a_i=4x_i/3-\ind_{\{i\in J\}}\). Their sum is nonnegative, so every
+prefix sum is at most the total \(4V/3-N\) plus the absolute maximum
+\(Z_0\) of the centered prefix sums. This gives \(B\le4V/3+1+Z_0\),
+also valid when no filler opens a bin since then \(B\le N\).
+Centering only reduces the
+sum of squares, which before centering is at most
+\(16V/9+N\le4V\). By~\eqref{eq:bridge},
+\begin{equation}\label{eq:few}
+ \E B\le 4V/3+1+24\sqrt V .
+\end{equation}
+This includes an empty core.
+
+Suppose now that \(N>4V/3\). Instead of paying for each core item in
+full, use its share \(V/N\) of the volume. The error on the two clocks
+is measured by
+\begin{equation}\label{eq:volume-peak}
+ Z=\max_{0\le j\le n}\left|V_j-\frac{V}{N}N_j\right|.
+\end{equation}
+The scores \(x_i-(V/N)\ind_{\{i\in J\}}\) sum to zero and their squares
+sum to at most \(V+V^2/N\le 2N\). Hence \(\E Z\le18\sqrt N\).
+Subtracting the prefix sums at the ends of any interval with at most
+\(h\) core items bounds its volume by \(Vh/N+2Z\le h+2Z\), regardless
+of how many fillers it contains.
+
+Only now do we fix the positions and identities of all fillers. This
+fixes the locations of the core arrivals on the original clock, leaving
+their labels in uniform order by Lemma~\ref{lem:projection}. Choose an
+integer \(1\le h\le N\), and let \(q=\lfloor N/h\rfloor\). The first
+block starts at the beginning of the input. For \(1\le j\le q\), end
+block \(j\) immediately before core arrival \(jh+1\), or at the end of the
+input if \(jh=N\). Thus the fillers following the last core item of a
+block belong to that block. Its filler volume \(v_j\) is known before
+we reveal a single core label. Its set \(W_j\) of \(h\) core labels is
+random. Figure~\ref{fig:clock} shows the convention and the separate
+tail of fewer than \(h\) core items.
+
+\input{figures/clock}
+
+\subsection{Residual capacity at the start of a block}
+
+Call a bin \emph{wide} if its residual capacity is at least \(t\).
+Only wide bins can take core items. There is a useful alternative at
+the start of a full block. With many wide bins we can find one that
+remains available to fillers throughout the block. With few wide bins
+we can pay for the prefix by volume, up to a controlled number of
+exceptions. Which alternative applies is known at the block start.
+Whether we will need to charge the prefix is not.
+
+For each block we define a cost \(Y_j\) of continuing from the actual
+packing at its start. This cost must be defined even on orders for which
+we eventually pay for the block by volume.
+Let \(F\) be the empirical distribution function of the \(N\) core
+sizes, and fix \(0<\eta\le1\). Put wide bins of residual capacity \(r\)
+in bucket \(\lfloor F(r)/\eta\rfloor\). There are at most
+\(M=1+\lfloor1/\eta\rfloor\) buckets. Call the block \emph{high} if it
+starts with more than \(M Q_j\) wide bins, where
+\[
+ Q_j=h+2+\lceil 8v_j\rceil .
+\]
+Otherwise call it \emph{low}. This classification uses neither the
+identities nor the order of the core items of the block.
+
+In a high block choose, by a fixed rule, a bucket containing more than
+\(Q_j\) bins. Denote its least and greatest residual capacities by
+\(\alpha\) and \(\beta\). The entire band \((\alpha,\beta]\) contains at most
+an \(\eta\) fraction of the core population: \(F(\beta)-F(\alpha)\le\eta\).
+This is why we bucket by quantiles rather than by size. The bound holds
+even when many items share one size.
+
+\begin{lemma}\label{lem:untouched}
+On every continuation through a high block, some bin of the chosen
+bucket receives no item in that block.
+\end{lemma}
+\begin{proof}
+Consider only the bins in the chosen bucket at the start of the block.
+At most \(h\) of them receive a core item. Among those touched only by
+fillers, charge each bin whose first filler exceeds \(t/2\) to that
+item. Order the others by the time of their first touch. Consider any
+one of these bins except the last, and compare it with the last bin.
+When the earlier bin was first touched, the last was still available
+and would have accepted the filler. The earlier bin therefore started
+with no more residual capacity than the last, and after the placement
+it had strictly less. When the last bin is first touched, the earlier
+one must reject that filler. Its residual capacity is now less than
+\(t/2\), down from at least \(t\). This costs more than \(t/2\) in
+fillers in the earlier bin. Since these charges concern different bins,
+at most \(1+2v_j/t\) bins in the bucket are touched by fillers alone.
+The two counts together fall short of the size of the bucket.
+\end{proof}
+
+The identity of the untouched bin may depend on the order. We need
+only its existence. Every item of size at most \(\alpha\) can go into
+that bin, whose residual capacity is at most \(\beta\). BF will therefore
+neither open a bin for such an item nor put it in one with more than
+\(\beta\) space left.
+
+This observation gives a replay of a high block from its actual
+initial loads. Ignore items of size at most \(\alpha\), run BF on items
+larger than \(\beta\), and use the arrivals in \((\alpha,\beta]\) as extra
+positions. At an extra position, copy the actual placement if it opens
+a bin or if the receiving bin has residual capacity greater than
+\(\beta\) immediately beforehand. Otherwise skip it.
+
+The two runs have the same bins in opening order and agree on which
+bins have residual capacity greater than \(\beta\) and on their exact
+loads. Indeed, an item larger than \(\beta\) can use only bins on which
+the runs agree, so BF makes the same choice, including ties. A copied
+placement updates the same bin or appends the same new bin. A skipped
+placement changes only a bin already outside the tracked set. This
+proves the assertion by induction.
+
+Fix the positions and labels of all items in the block of size at most
+\(\beta\). The rule can then reconstruct the run up to the current
+position using only the larger items revealed so far. On a comparison history
+with repeated labels, skip any proposed action infeasible in the replay.
+By the induction above, this safeguard never changes an action on an
+actual permutation. For a high block set \(Y_j\) equal to the actual
+number of openings.
+
+For a low block set \(Y_j\) equal to the number of openings in a replay
+of just its core items from the actual block-start loads. Say that a
+filler \emph{interferes} if it opens a bin or is put in a bin that is
+wide just before that placement. In the absence of interference, the
+replay is exact for openings: fillers change only bins that are already
+too full for a core item, so the lists of wide bins agree after every
+core arrival.
+
+The natural place to cut is now the end of the last low block with
+interference. All later full blocks cost exactly \(Y_j\). But the
+knowledge that a block lies in this suffix can bias its order. We avoid
+this problem by estimating \(Y_j\) on the whole space of continuations,
+including the low blocks on which the replay might give the wrong
+number of openings.
+
+\subsection{A bound valid at the selected cut}
+
+Keep the filler schedule fixed. Let \(\mathcal H_j\) be the history
+through block \(j\), starting with just the schedule and instance in
+\(\mathcal H_0\). We first estimate the cost of one block given
+\(\mathcal H_{j-1}\). Of the \(N\) core labels, \(r_j=N-(j-1)h\) remain.
+Let \(e_j\) be the supremum distance of their empirical distribution
+function from \(F\). This discrepancy enters only because a band of
+small population mass may be more frequent among the remaining labels.
+We claim
+\begin{equation}\label{eq:local-cost}
+ \E\left[Y_j-\frac{13}{10}D(W_j)\,\middle|\,\mathcal H_{j-1}\right]
+ \le 272(1+h^{7/8})+2h(\eta+2e_j).
+\end{equation}
+For a low block, condition further on its unordered core set. The
+replay has a uniform order, with no extra positions, and
+Lemma~\ref{lem:warm} applies regardless of what the fillers would have
+done in the actual run.
+
+In a high block, fix also the positions and identities of all items of
+size at most \(\beta\) in the block and the unordered set of larger items.
+The latter are uniform on their positions, and the replay has the fixed
+schedule and causal rule required by Lemma~\ref{lem:warm}. Its regular
+items have restricted cost at most \(D(W_j)\), by restricting an optimal
+packing of the block's core. If none remain, only the interventions can
+open bins. Removing this additional conditioning, the expected number
+of extra positions, counting even those at which the replay skips the
+placement, is \(h\) times the fraction of the remaining core in
+\((\alpha,\beta]\), hence at most \(h(F(\beta)-F(\alpha)+2e_j)\). This
+proves~\eqref{eq:local-cost}.
+
+We now replace each \(D(W_j)\) by its share \(hD(J)/N\) and sum over a
+suffix. The number \(b\) of blocks preceding that suffix need not be a
+stopping time. We pay for the positive offline excesses and the local
+error bounds over all blocks. For the centered fluctuations it suffices
+to pay for the largest suffix sum. In this order the error terms are
+\begin{equation}\label{eq:suffix-error}
+\begin{aligned}
+ \mathcal R={}&\frac{13}{10}\,12q(1+h^{2/3})
+       +q\bigl[272(1+h^{7/8})+2h\eta\bigr] \\
+       &+72\sqrt N+6\sqrt{1+16qh^2}.
+\end{aligned}
+\end{equation}
+\begin{lemma}\label{lem:suffix}
+For any random \(b\in\{0,\ldots,q\}\) selected from the run, with
+expectations over the uniform core order at the fixed filler schedule,
+\[
+ \E\sum_{j=b+1}^{q}Y_j
+ \le \frac{13}{10}D(J)\,\E\!\left[\frac{(q-b)h}{N}\right]+\mathcal R.
+\]
+\end{lemma}
+\begin{proof}
+For any \(b\), split the excess over the desired share into the offline
+excesses and the sum of \(A_j=Y_j-(13/10)D(W_j)\). The first part is
+controlled pathwise by
+\[
+ \sum_{j=b+1}^q D(W_j)\le \frac{(q-b)h}{N}D(J)
+  +\sum_{j=1}^q\pos{D(W_j)-\frac hN D(J)}.
+\]
+Lemma~\ref{lem:block} applies to each fixed block in the last sum,
+giving the first term of \(\mathcal R\) after multiplication by \(13/10\).
+
+For the conditional means of \(A_j\), the upper bounds
+in~\eqref{eq:local-cost} are nonnegative, so we can sum them over all
+blocks. Before revealing the history, the remaining labels at each
+fixed boundary form a uniform \(r_j\)-subset. Lemma~\ref{lem:rank} gives
+\[
+ 4h\sum_{j=1}^q\E e_j\le36h\sum_{j=1}^q r_j^{-1/2}
+ \le72\sqrt{qh}\le72\sqrt N,
+\]
+where \(r_j\ge(q-j+1)h\). This accounts for the second and third terms.
+
+Finally, set \(S_0=0\) and let \(S_i\) be the partial sums of
+\(A_j-\E[A_j\mid\mathcal H_{j-1}]\). Both \(Y_j\) and \(D(W_j)\) lie in
+\([0,h]\): in a high block a filler cannot open a bin, and in a low
+block the replay has only \(h\) arrivals. Thus \(|A_j|\le2h\). The
+martingale differences are orthogonal, with second moments at most
+\(\E A_j^2\), so \(\E S_q^2\le4qh^2\). For every \(b\) simultaneously,
+\(S_q-S_b\le2\max_{i\le q}|S_i|\). The \(L^2\) maximal inequality gives
+an expected upper bound of \(8h\sqrt q\), at most the last term of
+\(\mathcal R\). None of these estimates conditions on membership in
+the selected suffix.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}, assuming Lemma~\ref{lem:warm}]
+For \(N>4V/3\), cut at the end of the last low full block with
+interference. Write \(b\) for its index, taking \(b=0\) and the empty
+prefix if there is no such block. Every full block after the cut now
+costs exactly \(Y_j\) openings.
+
+For the prefix, suppose \(b>0\). Every bin with residual capacity below
+\(t\) at the start of block \(b\) already has load greater than \(1-t\).
+At the time of interference such a bin must reject the filler, since
+BF would prefer it to a wide bin or a new bin. We can charge these
+bins at rate \(4/3\) to the volume through the cut, which is at
+most \(Vbh/N+Z\). The remaining bins are either wide at the start of
+block \(b\), at most \(M Q_b\) of them, or opened during that block.
+Since the block volume is at most \(h+2Z\), we have
+\(Q_b\le9h+3+16Z\), and Lemma~\ref{lem:separation} allows at most
+\(1+2(h+2Z)\) new bins. The prefix cost is therefore at most
+\begin{equation}\label{eq:head-cost}
+ \frac43 V\frac{bh}{N}+\frac43 Z
+ +(1+1/\eta)(9h+3+16Z)+1+2(h+2Z).
+\end{equation}
+The same bound holds trivially at \(b=0\).
+
+Allow another \(1+2(h+2Z)\) openings for the incomplete block. For the
+full blocks in the suffix, use Lemma~\ref{lem:suffix} with this very
+choice of \(b\). Although the suffix estimate is in expectation, its
+leading term and the prefix charge can be added \emph{before} taking
+the expectation over the core order:
+\[
+ \frac43 V\frac{bh}{N}+\frac{13}{10}D(J)\frac{(q-b)h}{N}
+ \le \frac43 k\frac{qh}{N}\le \frac43 k .
+\]
+The prefix and suffix proportions thus add to \(qh/N\), not necessarily
+one. In Figure~\ref{fig:clock} the sum is \(12/13\) because the last core
+item belongs to the separately charged tail. We can now average over
+the filler schedules. Only after this step do we use \(\E Z\le18\sqrt N\),
+which holds for the original shuffle. Collecting the error terms gives
+\begin{equation}\label{eq:total-error}
+\begin{aligned}
+ \E B-\frac43 k\le{}&\mathcal R+(1+1/\eta)(9h+3)+2+4h\\
+ &+\bigl[16(1+1/\eta)+28/3\bigr]18\sqrt N.
+\end{aligned}
+\end{equation}
+The accumulated warm-start error is of order \(Nh^{-1/8}\). Choosing
+\(\eta=h^{-1/8}\) keeps the contribution of the intermediate band on
+that scale, while the initial wide bins cost order \(h/\eta\).
+Balancing these terms gives \(h=\lceil N^{4/5}\rceil\); the fluctuation
+term \(h\sqrt q\) is then also of order at most \(N^{9/10}\).
+Appendix~\ref{app:upper} bounds the right-hand side of
+\eqref{eq:total-error} by \(2000N^{9/10}\). Since \(N\le4k\), this proves
+\eqref{eq:finite-upper}; the other case follows from~\eqref{eq:few}.
+Dividing by \(k\) leaves an error at most \(8000 k^{-1/10}\) for every
+instance on the layer. Taking its supremum and then the limit superior
+proves the theorem.
+\end{proof}

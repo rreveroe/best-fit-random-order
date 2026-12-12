@@ -1,0 +1,29 @@
+import BFAsymptotic.CachedNode15SortedShards.Base
+
+namespace BFAsymptotic.ExactNode.CachedNode15Sorted
+open TierKey Bellman
+
+set_option maxRecDepth 10000
+set_option maxHeartbeats 12000000
+
+private theorem block_1540 : block 1540 = true := by decide +kernel
+private theorem block_1541 : block 1541 = true := by decide +kernel
+private theorem block_1542 : block 1542 = true := by decide +kernel
+private theorem block_1543 : block 1543 = true := by decide +kernel
+private theorem block_1544 : block 1544 = true := by decide +kernel
+private theorem block_1545 : block 1545 = true := by decide +kernel
+private theorem block_1546 : block 1546 = true := by decide +kernel
+
+theorem checked_S220 (b : ℕ) (hl : 1540 ≤ b) (hh : b < 1547) : b < 3670 → block b = true := by
+  intro hfinite
+  have h : b = 1540 ∨ b = 1541 ∨ b = 1542 ∨ b = 1543 ∨ b = 1544 ∨ b = 1545 ∨ b = 1546 := by omega
+  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact block_1540
+  · exact block_1541
+  · exact block_1542
+  · exact block_1543
+  · exact block_1544
+  · exact block_1545
+  · exact block_1546
+
+end BFAsymptotic.ExactNode.CachedNode15Sorted

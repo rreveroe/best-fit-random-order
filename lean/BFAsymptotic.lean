@@ -1,0 +1,39 @@
+import BFAsymptotic.LabelFiber
+import BFAsymptotic.WordWeights
+import BFAsymptotic.SharedWord
+import BFAsymptotic.WarmBook
+import BFAsymptotic.WarmTrace
+import BFAsymptotic.RankTemplate
+import BFAsymptotic.ShieldStep
+import BFAsymptotic.RestrictedBudget
+import BFAsymptotic.WarmScalar
+import BFAsymptotic.LimitAssembly
+import BFAsymptotic.FullPacking
+import BFAsymptotic.TemplateMoments
+import BFAsymptotic.Replica
+import BFAsymptotic.ConditionalAverage
+import BFAsymptotic.CountEvent
+import BFAsymptotic.ConditioningError
+import BFAsymptotic.RenewalSlice
+import BFAsymptotic.RenewalTail
+import BFAsymptotic.CycleCylinder
+import BFAsymptotic.FixedTransfer
+import BFAsymptotic.ReplicaLift
+import BFAsymptotic.ArchivedArithmetic
+import BFAsymptotic.WeakOrderPolynomial
+import BFAsymptotic.ReplicaCensor
+import BFAsymptotic.TierEval
+import BFAsymptotic.CutoffLaw
+import BFAsymptotic.LowerStrict
+import BFAsymptotic.WarmNewBins
+import BFAsymptotic.BlockBudgetExcess
+import BFAsymptotic.ThresholdLowInventory
+import BFAsymptotic.ThresholdWarmCalendar
+import BFAsymptotic.ThresholdVolumeBridge
+import BFAsymptotic.ThresholdSuffixAssembly
+import BFAsymptotic.ThresholdBandPopulation
+import BFAsymptotic.ThresholdActualSuffix
+import BFAsymptotic.Upper
+
+/-! BF-F1 asymptotic line: both frozen endpoints, with shared definitions
+and the labelled warm-start, sampling and threshold comparisons. -/

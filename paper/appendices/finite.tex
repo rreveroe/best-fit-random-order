@@ -1,0 +1,138 @@
+\clearpage
+\section{Finite comparisons for the absolute bound}\label{app:finite}
+
+The inputs to the calculations in this appendix are small lists of
+labels or integer scores. The number of items in the bin packing
+instance does not enter any of the recurrences.
+
+\subsection{Counting words that pass the waiting test}
+
+The tests in~\eqref{eq:indicators} read the projected order of the
+\(2k\) positive-price labels. Index the optimal pairs from \(1\) to \(k\),
+writing \(L_j\) and \(M_i\) for large and medium labels. In
+Table~\ref{tab:events}, an unindexed letter permits any unused label
+of that kind. For a given event the listed prefixes are mutually
+exclusive. We skip the indicated labels without testing their mutual
+compatibility.
+
+\begin{table}[htbp]
+\centering
+\caption{Accepted labeled permutations, with probabilities given by the
+counts divided by \((2k)!\). The prefix specifies how many labels to
+skip, not a maximal run: after a prefix \(M\) the next item may also
+be medium.}
+\label{tab:events}
+\small
+\begin{tabular}{@{}ccclrr@{}}
+\toprule
+Event & \(k\) & Prefix & Protection & Count & Probability \\
+\midrule
+\(E_1\) & 6 & \(M\) & yes & 15022980 & \(11923/380160\) \\
+\(E_2\) & 6 & \(LM,ML,MMM\) & no & 68471424 & \(8491/59400\) \\
+\(E_8\) & 8 & \(M\) & no & 1205092707840 & \(7472053/129729600\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Let \(S\) be the remaining set of labels, \(w\) the waiting medium index
+or zero if absent, and \(g\) the largest protected index or zero if
+absent. Only the largest protected index matters: each protection
+requires all future medium indices to exceed its index.
+Start with \(w=g=0\) after the prefix. Write \(A(S,w,g)\) for
+the number of acceptable completions, using the protection rule only
+for \(E_1\). For a medium \(M_i\), let \(w_i=i\) if \(w=0\) and \(w_i=0\)
+otherwise. For a large \(L_j\), let
+\[
+ g_j(S,g)=
+ \begin{cases}
+ \max\{g,j\},&\text{if protection is used and }
+       |\{i<j:L_i\notin S\}|\ge3,\\
+ g,&\text{otherwise}.
+ \end{cases}
+\]
+A large arrival fails the test if~\eqref{eq:rank-fit} guarantees a fit
+with the waiting medium. A medium must pass the protection test even
+when it clears the waiting place. The terminal count is
+\(A(\varnothing,w,g)=1\) for every \(w,g\). For \(S\ne\varnothing\),
+\[
+\begin{aligned}
+ A(S,w,g)={}&\sum_{M_i\in S:\,i>g} A(S\setminus\{M_i\},w_i,g)\\
+ &+\sum_{L_j\in S:\,w=0\ \mathrm{or}\ j<w}
+       A(S\setminus\{L_j\},w,g_j(S,g)).
+\end{aligned}
+\]
+The two sums classify completions by their next label. All previously
+seen large labels are precisely the large labels outside \(S\), so no
+further history is needed. Evaluate in increasing order of \(|S|\).
+For each allowed labeled prefix remove its labels from the full set
+and add \(A(S,0,0)\) for the resulting \(S\). This counts every accepted
+word once and gives Table~\ref{tab:events}. The denominator is \((2k)!\)
+by Lemma~\ref{lem:projection}, even when some sizes coincide.
+
+\subsection{The means at six and eight bins}
+
+For scores \((p,a,b)\) repeated \(k\) times, the counts of the three
+kinds in a prefix of length \(j\) have the multivariate hypergeometric
+law. Equation~\eqref{eq:peak-sum} gives the rational sum
+\[
+ \E\mathcal M_k(p,a,b)=
+ \sum_{j=1}^{3k}\frac{1}{j\binom{3k}{j}}
+ \sum_{\substack{u+v+w=j\\0\le u,v,w\le k}}
+ \binom{k}{u}\binom{k}{v}\binom{k}{w}(up+va+wb)_+ .
+\]
+In the two cases of~\eqref{eq:full-prob}, factoring out the common
+score denominators gives
+\[
+ \frac{\E\mathcal M_6(4,-6,-1)}{18}=\frac{786629}{3675672},\qquad
+ \frac{\E\mathcal M_8(6,-8,-1)}{26}=\frac{354313811}{1242945990}.
+\]
+These are means of comparison maxima, not probabilities of reaching
+the last bin.
+
+\subsection{The positive part at nine through fourteen bins}
+
+For \(\mathcal M_k(2,-2,-1)\) we may use type words instead of labeled
+orders: each type word has \((k!)^3\) labelings. Let
+\(T_k=(3k)!/(k!)^3\). For an integer barrier \(h\ge0\), let
+\(A_h(a,b,c)\) count words with \(a,b,c\) copies of \(2,-2,-1\),
+respectively, and no prefix of height greater than \(h\). Set the count
+to zero for a negative argument or if \(2a-2b-c>h\), and set
+\(A_h(0,0,0)=1\). In the remaining cases the last letter gives
+\[
+ A_h(a,b,c)=A_h(a-1,b,c)+A_h(a,b-1,c)+A_h(a,b,c-1).
+\]
+For an integer \(0\le u\le2k\), a word of maximum \(z\) exceeds exactly
+\((z-u)_+\) of the barriers \(u,\ldots,2k-1\), since \(z\le2k\). Thus
+\[
+ D_k=\sum_{h=u}^{2k-1}\bigl(T_k-A_h(k,k,k)\bigr)
+     =T_k\E\pos{\mathcal M_k(2,-2,-1)-u}.
+\]
+Table~\ref{tab:barriers} uses \(J_k=6C_k-9k-5\) and \(u=J_k-2\).
+For example, at \(k=9\) the comparison is \((14+D_9/(2T_9))/9\).
+In each row the integer test
+\[
+ 500\bigl(2(C_k-1)T_k+D_k\bigr)<1618kT_k
+\]
+proves that the right-hand side of~\eqref{eq:middle}, divided by \(k\),
+is less than \(809/500\).
+
+\begin{table}[htbp]
+\centering
+\caption{Type-word counts and sums of excess heights for the six
+barrier calculations. The shift \(u\) is two units below the height
+forced by the last bin.}
+\label{tab:barriers}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(k\)&\(C_k\)&\(J_k\)&\(u\)&\(T_k\)&\(D_k\)\\
+\midrule
+9&15&4&2&227873431500&219642372989\\
+10&17&7&5&5550996791340&1288529121320\\
+11&18&4&2&136526995463040&147729231132114\\
+12&20&7&5&3384731762521200&982101318528988\\
+13&22&10&8&84478098072866400&5082683814590933\\
+14&23&7&5&2120572665910728000&726068190198712935\\
+\bottomrule
+\end{tabular}
+\end{table}

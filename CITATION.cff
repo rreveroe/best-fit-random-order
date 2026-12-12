@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Cite the manuscript for the results and identify the exact repository revision for the accompanying proofs and computations."
+type: software
+title: "Lean proofs and computations for Absolute, Finite-Size, and Asymptotic Bounds for Best Fit Bin Packing in Random Order"
+authors:
+  - given-names: Sihan
+    family-names: Shen
+    affiliation: "School of Mathematical Sciences, Shanghai Jiao Tong University, Shanghai, China"
+preferred-citation:
+  type: unpublished
+  title: "Absolute, Finite-Size, and Asymptotic Bounds for Best Fit Bin Packing in Random Order"
+  authors:
+    - given-names: Sihan
+      family-names: Shen
+      affiliation: "School of Mathematical Sciences, Shanghai Jiao Tong University, Shanghai, China"
+  notes: "Unrefereed research manuscript."

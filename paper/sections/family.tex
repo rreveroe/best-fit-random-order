@@ -1,0 +1,189 @@
+\section{A family of hard instances}\label{sec:family}
+
+The two-bin example in Section~\ref{sec:intro} has a loss of nearly
+one bin in expectation. Taking many copies does not let us add these
+losses: an item from one copy can use a gap left by another. We use a
+different multiset and look for times at which \emph{every} gap has
+become too small for any item in the support. At such a time the
+packing can start afresh, without regard to the copy labels.
+
+\subsection{A packing with no offline waste}
+
+Use integer units with capacity \(4Q\), where
+\[
+ a_i=32\cdot 3^i\quad(0\le i<256),\qquad Q=5a_{255}+5.
+\]
+Each size given below is divided by \(4Q\) in the unit-capacity problem.
+There are four \emph{inner} types, of sizes \(Q-2,Q-1,Q+3,Q+6\). At each
+layer \(i\) there are two \emph{outer} types,
+\[
+ A_i=Q+a_i,\qquad D_i=2Q-2a_i.
+\]
+A batch is most easily specified by giving its offline packing. Take
+\(256\) bins of each of the two forms on the first line, and five bins
+at each layer on the second:
+\begin{equation}\label{eq:batch}
+ \begin{aligned}
+  (Q+3t)+3(Q-t)&=4Q &&(t=1,2),\\
+  D_i+2A_i&=4Q &&(0\le i<256).
+ \end{aligned}
+\end{equation}
+All sizes are positive and below half the capacity. The inner types are
+smaller than every \(A_i\), and the largest \(A_i\) is smaller than the
+least \(D_i\), since \(Q>3a_{255}\). Each outer family has distinct
+sizes, so there are \(516\) types. The batch has \(512\) four-item bins
+and \(1280\) three-item bins. Let \(I_m\) be \(m\) copies of this batch,
+with distinct labels on all items. By~\eqref{eq:batch} and the volume
+lower bound,
+\begin{equation}\label{eq:replica}
+ n_m=5888m,\qquad \OPT(I_m)=1792m,\qquad
+ \frac{\OPT(I_m)}{n_m}=\frac7{23}.
+\end{equation}
+
+The second template illustrates how the online packing loses space.
+Two \(D\)-items always fit together, yet they leave at most
+\(4a_{255}<Q-2\) units of space, too little for any further item.
+If instead BF places \(A_j\) with \(D_i\), the remaining space is
+\(Q+2a_i-a_j\). For \(j\le i\) this accommodates even \(A_i\); for
+\(j>i\) it cannot accommodate the smallest item. The factor three
+between successive offsets makes the comparison of layer indices
+decisive. The calculation in Section~\ref{sec:gain} exploits this
+feature without trying to keep items from different copies apart.
+
+\subsection{The rate of opening bins}
+
+Temporarily draw types independently, with probabilities \(p\) equal
+to their frequencies in a single batch. The four inner types in the
+order above and the two outer families have respective probabilities
+\[
+ \frac1{23}(3,3,1,1,10,5).
+\]
+Within either outer family the layer is uniform. These probabilities
+follow from the multiplicities \(768,768,256,256\) for the inner types
+and \(10,5\) at each outer layer. In this experiment, unlike in the
+shuffle of \(I_m\), the type counts are random.
+
+Call a bin \emph{active} if its residual capacity is at least the
+smallest size in the support. Once a bin becomes inactive, no future
+item can fit in it. Removing it from consideration leaves the ordered
+list of feasible bins unchanged and hence preserves both BF's choice
+and the opening count. Starting from empty, let \(T\) be the first
+positive time at which the active list is empty, taking \(T=\infty\)
+if there is no such time. When \(T\) is finite, let \(G\) count all bins
+opened through time \(T\), including those no longer active.
+
+In the independent experiment, reaching the empty active list restores
+both the initial packing problem and the original law of the future
+arrivals. With finite mean return time the opening rate is therefore
+\(b=\E_p G/\E_p T\), as justified below. The offline cost in the fixed
+instance is \(7/23\) per item. To obtain a ratio above \(7/6\) we need an
+opening rate greater than
+\[
+ c=\frac76\cdot\frac7{23}=\frac{49}{138}.
+\]
+Instead of estimating the two means in the ratio separately, we will
+certify a positive mean for the gain \(G-cT\) over one complete cycle.
+
+\begin{proposition}\label{prop:gain}
+Under the independent law \(p\) of the batch, \(T<\infty\) almost surely,
+and
+\[
+ \E_p(101/100)^T\le \frac{12227752759}{11500000000},\qquad
+ \E_p(G-cT)>\frac{258979}{10^{11}}.
+\]
+\end{proposition}
+
+Section~\ref{sec:gain} proves this proposition. Its two conclusions
+play different roles. The gain fixes a rate strictly above \(c\); the
+exponential moment lets us recover that same rate after prescribing
+the counts of all 516 types. Under that conditioning, a return still
+clears the packing, but it need not restore the distribution of future
+arrivals.
+
+\subsection{Conditioning on the prescribed counts}
+
+Independent arrivals have been used in earlier lower bounds for
+BF~\cite{Kenyon,AKL,HKS}. By averaging over compositions one can find
+\emph{some} multiset whose shuffled ratio is at least the ratio of the
+two independent-model expectations~\cite[Lemma~3]{AKL}. To treat the
+particular multiset in~\eqref{eq:replica}, we must instead control the
+opening count on a possibly rare event.
+
+\filbreak
+\begin{lemma}\label{lem:fixed}
+Fix \(s\) distinct sizes in \((0,1]\) and a probability vector \(p\) positive
+on this support. Define \(T,G\) as above for independent arrivals.
+Suppose \(T\) is finite almost surely and \(\E_p e^{aT}<\infty\) for some
+\(a>0\). For each integer \(n\ge1\) for which all \(np_i\) are integers, let
+\(I\) contain exactly \(np_i\) labels of type \(i\). Then
+\begin{equation}\label{eq:fixed-rate}
+ \left|\E_\sigma B(I,\sigma)-nb\right|
+ \le C_p\sqrt{n\log(n+1)},\qquad b=\frac{\E_p G}{\E_p T},
+\end{equation}
+where \(C_p\) may depend on the fixed sizes and their law but not on \(n\).
+\end{lemma}
+
+\begin{proof}
+Write \(B_n\) for the number of openings in \(n\) independent arrivals.
+For the event \(E_n\) of exactly the prescribed counts, all admissible
+type words have the same product probability. By Lemma~\ref{lem:projection}
+their probabilities under the label shuffle are also equal. Thus
+\(\E_\sigma B(I,\sigma)=\E_p[B_n\mid E_n]\).
+
+The prescribed composition is a mode of the multinomial law. Indeed,
+put \(m_i=np_i\). Up to the common factor \(n!/n^n\), the probability of
+counts \((r_i)\) is \(\prod_i m_i^{r_i}/r_i!\). The ratio of successive
+terms of the \(i\)th factor is \(m_i/(r_i+1)\), so a maximum occurs at
+\(r_i=m_i\). These maxima are attainable simultaneously. Counting the
+possible compositions gives
+\begin{equation}\label{eq:mode}
+ \Pr_p(E_n)\ge\binom{n+s-1}{s-1}^{-1}.
+\end{equation}
+
+The price of conditioning in~\eqref{eq:mode} is polynomial in \(n\)
+because the support is fixed. To absorb it, we first work under the
+unconditioned law. Each return time is a stopping time. Since no bin
+from a completed cycle is usable thereafter, the successive pairs
+\((T_j,G_j)\) are independent with the law of \((T,G)\).
+
+There are two sources of deviation at a fixed number of arrivals. The
+number of completed cycles by time \(n\) depends on their lengths, so
+we bound the centered gain by the largest absolute partial sum of
+\(G_j-bT_j\) over at most \(n\) cycles. The absolute deviation from the
+unfinished cycle is at most its length, hence at most the longest of
+the first \(n+1\) cycle lengths. Appendix~\ref{app:family} bounds these two
+terms using the exponential moment. For \(0\le x\le n\) this gives
+\begin{equation}\label{eq:independent-tail}
+ \Pr_p(|B_n-nb|>x)\le 2e^{-c_1 x^2/n}+(n+1)M e^{-c_2 x}
+\end{equation}
+for positive constants \(c_1,c_2,M\) independent of \(n\).
+
+Since \(0\le G\le T\), both \(B_n\) and \(nb\) lie in \([0,n]\). Split the
+conditional expectation according to whether the deviation exceeds
+\(x\). Only the exceptional event needs the factor \(1/\Pr_p(E_n)\):
+\[
+ \left|\E_p[B_n\mid E_n]-nb\right|
+ \le x+n\,\frac{\Pr_p(|B_n-nb|>x)}{\Pr_p(E_n)}.
+\]
+Take \(x=K\sqrt{n\log(n+1)}\) with \(c_1K^2,c_2K\ge s+3\). If \(x>n\)
+there is nothing to prove. Otherwise \(x\ge K\log(n+1)\), so each
+exponential in~\eqref{eq:independent-tail} is at most
+\((n+1)^{-s-3}\). This absorbs the polynomial cost of~\eqref{eq:mode}
+and leaves the second term bounded independently of \(n\). Enlarging the
+constant in~\eqref{eq:fixed-rate} proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}, assuming Proposition~\ref{prop:gain}]
+The counts in \(I_m\) are exactly \(n_m p_i\). Use Lemma~\ref{lem:fixed}
+with \(a=\log(101/100)\). Its error divided by \(n_m\) tends to zero,
+and \(n_m/\OPT(I_m)=23/7\) for every \(m\). Consequently
+\[
+ \lim_{m\to\infty}\frac{\E_\sigma B(I_m,\sigma)}{1792m}
+   =\frac{23}{7}b,\qquad
+ b-c=\frac{\E_p(G-cT)}{\E_p T}>0.
+\]
+The gap \(b-c\) is fixed, independent of the replication count.
+Choose \(L\) strictly between \(7/6\) and \((23/7)b\). Then
+\(\Up_{1792m}\ge L\) for every sufficiently large \(m\), whence
+\(\rho_\infty\ge L>7/6\).
+\end{proof}

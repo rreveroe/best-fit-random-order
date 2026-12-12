@@ -1,0 +1,49 @@
+\section{Concentration at a fixed number of arrivals}\label{app:family}
+
+We prove~\eqref{eq:independent-tail} under the independent arrival law.
+We first verify that restarting the packing at returns preserves this
+law, and then control the part of the last cycle seen by time \(n\).
+
+A complete cycle word is a nonempty finite type word which, starting
+from empty, first empties the active list on its last letter. No such
+word is a proper prefix of another. The probability of a specified
+first cycle is just the product of its letter probabilities, since the
+cycle occurs precisely when the input starts with that word. These
+probabilities sum to
+one by almost sure return. After the last letter the old bins can no
+longer be used. Thus for any list of complete words the event of seeing
+those successive cycles is the cylinder specified by their concatenation,
+whose probability is the product of the word probabilities. Summing over
+lists of a given length gives one, proving that the successive cycles
+are independent with the asserted law. This argument takes place before
+conditioning on the counts.
+
+Put \(M=\E_p e^{aT}\), \(b=\E_p G/\E_p T\) and \(X=G-bT\). Then
+\(\E_p X=0\), \(|X|\le T\), and for \(|\theta|\le a/2\),
+\[
+ \E_p e^{\theta X}\le 1+\theta^2\E_p[T^2 e^{aT/2}]
+ \le \exp(C\theta^2),\qquad C=8M/a^2 .
+\]
+Indeed \(e^z\le1+z+z^2e^{|z|}\) and \((aT/2)^2\le2e^{aT/2}\).
+Writing \(S_j=\sum_{i=1}^j(G_i-bT_i)\), the process
+\(\exp(\theta S_j-jC\theta^2)\) is a nonnegative supermartingale
+starting at one. Stop at the first crossing of \(x/2\) by \(S_j\) or at
+\(n\), and repeat with \(-S_j\). For \(0\le\theta\le a/2\),
+\[
+ \Pr_p\left(\max_{j\le n}|S_j|>x/2\right)
+ \le 2\exp(nC\theta^2-\theta x/2).
+\]
+With \(0\le x\le n\), take \(\theta=\gamma x/n\), where
+\(\gamma=\min\{a/2,1/(4C)\}\). The exponent is at most
+\(-\gamma x^2/(4n)\).
+
+Let \(j\) be the number of cycles completed by arrival \(n\) and let
+\(r=n-\sum_{i=1}^j T_i\). The remaining \(r\) arrivals open between
+zero and \(r\) bins. This gives the pathwise bound
+\[
+ |B_n-nb|\le |S_j|+r\le\max_{i\le n}|S_i|+\max_{1\le i\le n+1}T_i,
+\]
+including \(r=0\) at a cycle boundary. By a union bound the probability
+that the last maximum exceeds \(x/2\) is at most
+\((n+1)M e^{-ax/2}\). This gives~\eqref{eq:independent-tail} with
+\(c_1=\gamma/4\) and \(c_2=a/2\).

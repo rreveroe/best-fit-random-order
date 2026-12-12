@@ -1,0 +1,178 @@
+\clearpage
+\section{Three optimal bins}\label{app:three}
+
+\begin{lemma}\label{lem:three}
+For every instance with \(k=3\), we have \(\E_\sigma B\le 24/5\).
+\end{lemma}
+\begin{proof}
+Here an item is small if its size is at most \(1/3\). Let \(N\) count
+the other items. Each optimal bin contains at most two of them, so
+\(N\le6\). We have \(V\le3\). Use item names also for sizes, keeping
+labels distinct even at equal sizes. We will identify restrictions on
+the items opening the fourth and fifth bins in the actual run. When
+\(N=6\) these restrictions exclude some relative orders of the six
+labels. When \(N\le5\) the restrictions prevent the fifth bin from
+opening in both an order and its reversal.
+
+By Lemma~\ref{lem:separation}, six bins would have total load greater
+than three, by pairing them off. Also, any three bins have total load
+greater than \(3/2\), by adding the three pair inequalities and dividing
+by two. Consider a run using five bins, and let \(x,y\) open the fourth
+and fifth bins, respectively. Just after \(y\) arrives, the last two
+bins have combined load greater than one, so some bin among the first
+three has load less than \(2/3\). It rejected both \(x\) and \(y\), so
+both are non-small.
+
+To see how \(x\) restricts the choice of \(y\), consider the smaller load
+of any two open bins. If a placement
+strictly increases this minimum from \(m\), the loads were unequal and
+the lighter bin received the item, say of size \(s\). The heavier bin
+must have rejected it by the BF rule. Hence the new sum of the two
+loads exceeds \((m+s)+(1-s)=1+m\).
+
+Immediately before \(y\) arrives, each of the four loads exceeds
+\(1-y\). Any two therefore sum to less than \(1+y\), since the other
+two together with \(y\) account for more than \(2-y\) of the volume.
+Consequently, once the minimum for a pair reaches or exceeds \(y\), it
+cannot increase further before the fifth bin opens. In particular,
+\[
+ x\notin [y,1-y].
+\]
+Indeed, if \(y\le x\le 1-y\), then at the opening of the fourth bin
+any older bin has load greater than \(1-x\ge y\). Paired with the new
+bin, it gives a minimum at least \(y\) but at most \(1-y\), whereas
+both loads must exceed \(1-y\) just before \(y\) arrives.
+
+It follows that if \(x+y\le 1\), then \(x<y\) and \(x<1/2\). In this
+case the fourth bin must receive another item before \(y\) arrives, or
+it could accommodate \(y\). Its first additional item must be non-small:
+the bin among the first three identified above already had load greater
+than \(1-x>x\) when \(x\) arrived, yet remained below \(2/3\) through
+the opening of the fifth bin. BF would prefer it to a bin holding only
+\(x\) for any small arrival in between.
+
+We next show that \(y\) is the last non-small item. Otherwise the volume
+\(P\) processed through \(y\) is less than \(8/3\). At that instant each
+load is below \(2/3\), since the other four bins can be paired off and
+have total load greater than two. Thus the items opening bins two
+through five are all non-small, as every older bin could have accepted
+any small item at each opening.
+
+Let \(z\) open any of bins two through four, and pair its bin at that
+instant with an older bin. The older load exceeds \(1-z>1/3\), so the
+minimum lies in \((1/3,z]\). It cannot increase through the arrival of
+\(y\): an increase from \(m>1/3\) would give the pair a load greater
+than \(1+m\), and the other three bins at the opening of the fifth
+would give
+\[
+ P>1+m+3/2>8/3.
+\]
+Thus just before any later opening, some bin of this pair still has
+load at most \(z\). Its rejection of the opening item \(w\) gives
+\(z+w>1\). The four items opening bins two through five would then be
+pairwise incompatible, contrary to \(k=3\).
+
+Suppose first that \(N=6\). Order the six labels as \(h_1,\ldots,h_6\)
+by nondecreasing size, breaking ties arbitrarily. Each optimal bin
+contains two of them, so
+\[
+ h_1+h_6\le 1,\qquad h_2+h_5\le 1.
+\]
+The first inequality follows by considering the partner of \(h_6\);
+if the second failed, both \(h_5\) and \(h_6\) could partner only with
+\(h_1\). In a five-bin run, \(x\) cannot be among the first two of the
+six to arrive. Otherwise, just before \(x\), the three bins already
+hold more than \(3/2\), while at least five non-small items including
+\(x\) remain, of volume greater than \(5/3\).
+
+For the next count, positions refer only to the projected order of
+these six labels. If \(h_1\) is last among the six, BF uses at most four bins:
+in a five-bin run we would have \(y=h_1\), leaving all candidates for
+\(x\) in the forbidden interval \([y,1-y]\). Now consider orders ending
+in \(h_2\) with \(h_6\) in one of the first two positions and \(h_1\)
+either in the other or in the penultimate position. Here \(y=h_2\)
+would exclude \(h_3,h_4,h_5\) by the same interval. The first two
+positions are too early for \(x\), and a penultimate \(h_1\) cannot
+serve either: it fits with \(h_2\), and only small items intervene.
+
+These disjoint classes account for \(5!+2\cdot 2\cdot 3!=144\) orders,
+since in the second class each choice of position for \(h_6\) leaves
+two choices for \(h_1\). By Lemma~\ref{lem:projection} their probability
+is \(144/6!=1/5\). Thus \(\E_\sigma B\le 5-1/5=24/5\).
+
+For \(N\le 5\), we show that an order and its reversal cannot both use
+five bins. Suppose they do. Lay out the items end to end in forward
+order on a segment of length \(V\), giving each its own size as length.
+In either direction the volume read before opening the fourth bin
+exceeds \(3/2\ge V/2\). Hence the fourth and fifth opening items in
+the forward run lie wholly to the right of the midpoint, and their
+counterparts in the reverse run wholly to the left. Call these the
+right and left pairs, respectively. They comprise four distinct
+non-small labels.
+
+Let \(i,j\) be the positions in the full forward order of the items
+opening the third bin in the forward and reverse runs, respectively.
+The prefix through \(i\) and the suffix starting at \(j\) each have
+volume greater than \(3/2\), so they overlap and \(j\le i\). The left
+pair precedes \(j\) and the right pair follows \(i\), by the order of
+openings in the respective runs.
+
+If \(j<i\), the two third bins contain disjoint sets of labels, from
+positions at least \(i\) and at most \(j\), respectively. Neither
+contains a label of either pair: one pair arrived before the bin opened
+and the other opened new bins. Write \(u,v\) for the final loads of
+these third bins and \(S\) for the total size of the four paired items.
+Each third bin rejected both items of the pair opening the last two
+bins in its run. Adding the four strict rejection inequalities gives
+\[
+ 2(u+v)+S>4,\qquad u+v+S>2+S/2.
+\]
+If both pairs are incompatible, \(S>2\), contradicting \(V\le 3\).
+Otherwise take the run in which a compatible pair opens the last two
+bins. As shown above, its fourth bin receives another non-small item
+between these openings. This label belongs to neither pair and neither
+third bin: it enters the fourth bin in this run and arrives before the
+third bin opens in the opposite run. Since \(S>4/3\), we obtain
+\[
+ V>u+v+S+1/3>2+S/2+1/3>3.
+\]
+
+Thus \(i=j\); let \(e\) be the common opening item. In each direction,
+measure the loads of the two earlier bins immediately before \(e\)
+opens the third. These bins reject \(e\), and their contents at that
+instant lie strictly on the starting side of \(e\) for that run.
+The four loads therefore count disjoint items,
+giving \(V>4(1-e)+e\). Hence \(e>1/3\), and together with the two
+pairs it exhausts the non-small labels. Only small items intervene
+between the members of each pair, so both pairs are incompatible.
+
+In the optimal packing, \(e\) must share a bin with some paired item
+\(p\), since the four paired items have volume greater than two. Let
+\(q\) be the other member of the pair containing \(p\). Neither member
+of the opposite pair can join \(e,p\), since three non-small items do
+not fit together. They must occupy the two remaining bins. Thus one
+member, say \(r\), shares a bin with \(q\); call the other \(t\). We have
+\[
+ e+p\le 1<p+q,\qquad q+r\le 1<r+t,
+\]
+so \(q>e\) and \(e+r<1\).
+
+Read from the end containing \(p,q\). When \(e\) opens the third bin,
+the older bin containing \(q\) is strictly fuller than the new bin.
+If the third bin receives a first additional item \(s\) before the
+fifth bin opens, the bin containing \(q\) must reject \(s\), while the
+other older bin already rejected \(e\). Neither \(r\) nor \(t\) is in any
+of these three bins: they open separate bins. Counting the loads at this
+placement, the third bin, and the two distinct items opening bins four
+and five gives
+\[
+ V>(1-s)+(1-e)+(e+s)+(r+t)=2+r+t>3.
+\]
+Thus the third bin still holds only \(e\) when \(r\) arrives, whether
+\(r\) opens the fourth or the fifth bin. It could accept \(r\), a
+contradiction.
+
+Reversal preserves the uniform distribution on full label orders.
+Since the two bin counts sum to at most nine, averaging gives
+\(\E_\sigma B\le 9/2\le 24/5\) in this remaining case.
+\end{proof}

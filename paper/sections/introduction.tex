@@ -1,0 +1,165 @@
+\section{Introduction}\label{sec:intro}
+
+Best Fit (BF) packs each arriving item into the fullest bin that can
+hold it, opening a new unit-capacity bin only when necessary. A bad
+order can force it to make pairings that leave no room for the items
+to come. How much of this loss survives a uniform shuffle?
+
+Consider the example of Nikoleit, Anand, Naredla, and
+R\"oglin~\cite[Theorem~3.2]{NANR}. There are \(m\) items of size \(1/m\)
+and \(m+1\) of size \(1/(m+1)\). Each type fills one bin exactly. Any
+full bin containing \(a\) items of the first type and \(b\) of the second
+satisfies
+\[
+ a(m+1)+bm=m(m+1).
+\]
+Thus \(m\) divides \(a\), so a mixed bin cannot be full. BF puts the first
+\(m\) arrivals together. Among the \(\binom{2m+1}{m}\) equally likely sets
+of labels in these positions, only one consists entirely of the first
+type and only \(m+1\) entirely of the second. In every other case the
+first bin is mixed, and the total volume of two forces a third bin.
+Four bins are impossible by Lemma~\ref{lem:separation}. The expected
+ratio therefore tends to \(3/2\).
+
+Here the bad orders become almost certain as the number of items grows,
+but the offline optimum stays at two. What if the optimum itself grows?
+For a fixed nonempty instance \(I\) of labeled items of real sizes in
+\((0,1]\), write \(\OPT(I)\) for the minimum number of bins and
+\(B(I,\sigma)\) for the number used by BF on a uniform permutation of
+the labels. For positive integers \(k\), define
+\begin{equation}\label{eq:layers}
+ \Up_k=\sup_{I:\,\OPT(I)=k}\frac{\E_\sigma B(I,\sigma)}{k},\qquad
+ R=\sup_{k\ge1}\Up_k,\qquad \rho_\infty=\limsup_{k\to\infty}\Up_k .
+\end{equation}
+The instance is fixed before taking the expectation. We call \(R\) the
+absolute random-order ratio and \(\rho_\infty\) the asymptotic random-order
+ratio. The example gives \(\Up_2=3/2\) as a supremum. Our main asymptotic
+result shows that such a loss cannot persist at large optima.
+
+\subsection{Bounds for growing optima}
+
+Kenyon~\cite{Kenyon} introduced the random-order ratio and obtained an
+asymptotic upper bound of \(3/2\) for BF. Hebbar, Khan, and
+Sreenivas~\cite{HKS} improved this to \(3/2-\varepsilon\) for some fixed
+\(\varepsilon>0\) and proved a lower bound exceeding \(1.144\). Our bounds
+for unrestricted sizes are as follows. We write \(B=B(I,\sigma)\) and
+\(k=\OPT(I)\).
+
+\begin{theorem}\label{thm:upper}
+For every instance of optimum \(k\),
+\begin{equation}\label{eq:finite-upper}
+ \E B\le \frac43 k+8000 k^{9/10}.
+\end{equation}
+In particular, \(\rho_\infty\le4/3\).
+\end{theorem}
+
+\begin{theorem}\label{thm:lower}
+There is a fixed multiset such that the instance \(I_m\) consisting of
+\(m\) copies has optimum \(1792m\) and
+\[
+ \lim_{m\to\infty}\frac{\E_\sigma B(I_m,\sigma)}{1792m}>\frac76.
+\]
+In particular, \(\rho_\infty>7/6\).
+\end{theorem}
+
+The error in~\eqref{eq:finite-upper} depends on the optimum alone.
+This uniformity matters even for the limit superior: the number of very
+small items is unbounded at fixed \(k\). For the lower bound, by contrast,
+a single composition works at arbitrarily large optima. Its limiting
+ratio exceeds the informal estimate of about \(1.15\) reported by
+Ayyadevara et al.~\cite{ADKS} and Hebbar et al.~\cite{HKS}. We follow
+those papers for this estimate; the earlier research report listed
+in~\cite{Kenyon} gives a different estimate, near \(1.07\).
+
+Kenyon's analysis splits the run at the last placement of a small
+item in a lightly loaded bin. At that step the other bins have rejected
+the item. At a size threshold of \(1/3\), these other bins are more
+than \(2/3\) full. The later openings can be bounded by counting items larger
+than \(1/3\), of which at most two fit together. Lowering the threshold
+to \(1/4\) would raise the guaranteed load of the rejecting bins to
+\(3/4\), but the items counted in the suffix could now fit three to a bin.
+
+The role of pairs is particularly clear when every item exceeds
+\(1/3\). Albers, Khan, and Ladewig~\cite{AKL} used matchings to show
+how BF can retain the benefit of favorable arrival orders even when it
+changes partners. Ayyadevara, Dabas, Khan, and Sreenivas~\cite{ADKS}
+proved that the asymptotic ratio on that class is one. For sizes in
+\((1/4,1/2]\) they used consecutive triples of small items, distinguishing
+the occurrence of a triple from the completion of a three-item bin.
+For unrestricted sizes, Hebbar et al.~\cite{HKS} combined patterns of
+compatible arrivals, allowing intervening tiny items, with a case
+analysis of the cut and the offline packing.
+
+We bound the cost of continuing BF from an arbitrary initial packing.
+We charge only new openings, with no error proportional to the number
+of old bins. In Section~\ref{sec:upper} we measure time by arrivals
+larger than \(1/4\). In a block with enough old bins that have at least
+\(1/4\) of a bin free, one of them stays untouched. Its presence keeps
+smaller items out of bins with more space. In the remaining blocks
+there are few exceptions to the volume bound at the start. We use this
+alternative to pay for a prefix by volume and a suffix by the cost of
+packing its larger items. The fractions charged on the two sides add
+to at most one, even though we select the cut after seeing the run.
+
+Section~\ref{sec:warm} proves the continuation bound. The pairs of
+small items that BF actually forms can be a biased sample. We select
+two candidates without knowing whether they will end up together.
+Except for a boundary cost, a mismatch can be charged to a placement
+that already contributes to a saving. We can then combine matches
+using the space left by pairs with matches beside single large items.
+
+\filbreak
+For the lower bound we exploit the occasions when no earlier bin can
+ever be used again. Analyzing bin openings under independent arrivals
+has a long history in this problem~\cite{Kenyon,AKL,HKS}. For example,
+Hebbar et al.~\cite{HKS} use a seven-size distribution and compute
+stationary probabilities on 357 states. We instead estimate the mean
+net gain up to the first return to an empty list of usable bins.
+Section~\ref{sec:family} shows how concentration over such cycles pays
+for conditioning on exactly the counts in our multiset. In
+Section~\ref{sec:gain} we bound the gain from the unfinished part of a
+cycle and use the relative order of the size parameters to reduce a
+large finite calculation to exact interpolation.
+
+\subsection{Bounds at fixed optima}
+
+Albers et al.~\cite{AKL} distinguished the absolute question from the
+asymptotic one. Their absolute lower bound of \(1.30\) holds for general
+inputs. Their absolute upper bound of \(21/16\) applies only when every
+item exceeds \(1/3\). The two-bin construction above raises the unrestricted
+lower bound to \(3/2\). In the other direction, the tight deterministic
+bound of D\'osa and Sgall~\cite{DS} gives \(R\le17/10\) by averaging.
+A worst order at a given optimum need not have appreciable probability
+under a shuffle.
+
+We obtain the following bounds for arbitrary sizes:
+\[
+ \Up_k\le\ThresholdRatio\quad(k\ge\ThresholdOpt),\qquad
+ R\le\frac{34}{21}.
+\]
+The first bound gives a sufficient threshold, not a claim about the
+earliest one. The second allows no additive constant, even at the
+smallest optima. Neither follows by substituting a modest value of
+\(k\) into~\eqref{eq:finite-upper}.
+
+To keep the additive error small, Section~\ref{sec:prices} tracks the
+bin receiving the item at the cut. A maximum over all prefixes bounds
+the loss at the chosen cut, giving \(\E B\le3k/2+7/4\). If the optimal bins
+fall short of their maximum total price, part of this shortfall can
+offset the error. What if every optimal bin has full price?
+
+In Section~\ref{sec:threshold} we set aside the \(\lceil k/6\rceil\)
+smallest items in \((1/4,1/2]\) when the price shortfall is small.
+We waive their price after a cut that depends on the order. The largest
+size in this fixed batch determines a single set of charges, whichever
+item causes the cut. A prefix sum then accounts both for these charges
+and for members of the batch that arrive too early to yield a saving.
+After scaling the scores, two fixed lists bound the expected maximum
+for all \(k\ge\ThresholdOpt\). Their means are finite sums of integers
+divided by factorials.
+
+Together with the two-bin example, the threshold reduces the absolute
+question to \(k\le\LastOpenOpt\). Our proof of \(R\le34/21\) in
+Section~\ref{sec:absolute} does not need this reduction. It uses
+integrality: at some optima it suffices to bound the probability that
+BF opens the last bin allowed by the deterministic bound.

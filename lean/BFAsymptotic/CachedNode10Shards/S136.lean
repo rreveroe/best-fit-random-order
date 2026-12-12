@@ -1,0 +1,31 @@
+import BFAsymptotic.CachedNode10Shards.Base
+
+namespace BFAsymptotic.ExactNode.CachedNode10
+open TierKey Bellman
+
+set_option maxRecDepth 10000
+set_option maxHeartbeats 12000000
+
+private theorem block_1088 : block 1088 = true := by decide +kernel
+private theorem block_1089 : block 1089 = true := by decide +kernel
+private theorem block_1090 : block 1090 = true := by decide +kernel
+private theorem block_1091 : block 1091 = true := by decide +kernel
+private theorem block_1092 : block 1092 = true := by decide +kernel
+private theorem block_1093 : block 1093 = true := by decide +kernel
+private theorem block_1094 : block 1094 = true := by decide +kernel
+private theorem block_1095 : block 1095 = true := by decide +kernel
+
+theorem checked_S136 (b : ℕ) (hl : 1088 ≤ b) (hh : b < 1096) : b < 1120 → block b = true := by
+  intro hfinite
+  have h : b = 1088 ∨ b = 1089 ∨ b = 1090 ∨ b = 1091 ∨ b = 1092 ∨ b = 1093 ∨ b = 1094 ∨ b = 1095 := by omega
+  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact block_1088
+  · exact block_1089
+  · exact block_1090
+  · exact block_1091
+  · exact block_1092
+  · exact block_1093
+  · exact block_1094
+  · exact block_1095
+
+end BFAsymptotic.ExactNode.CachedNode10

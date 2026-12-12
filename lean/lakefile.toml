@@ -1,0 +1,21 @@
+name = "bfro"
+version = "0.1.0"
+defaultTargets = ["BFEnv"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+
+[[lean_lib]]
+name = "BFEnv"
+
+# Separate entry points, built explicitly as their owners deliver them.
+[[lean_lib]]
+name = "BFShared"
+
+[[lean_lib]]
+name = "BFAbsolute"
+
+[[lean_lib]]
+name = "BFAsymptotic"

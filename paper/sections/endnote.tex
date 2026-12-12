@@ -1,0 +1,25 @@
+\clearpage
+\section*{Verification and AI assistance}
+Theorems~\ref{thm:upper}, \ref{thm:lower}, \ref{thm:threshold} and
+\ref{thm:absolute}, including the uniform estimate~\eqref{eq:finite-upper},
+have Lean 4 formalizations. The local checks used Lean 4.24.0 with
+pinned dependencies and previously compiled proof objects. The only
+axioms reported for the main conclusions were \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. These were incremental
+checks, not independent builds from source.
+
+The formal proofs check the witnesses of Appendix~\ref{app:gain} and
+certify the counts of Appendix~\ref{app:finite} by finite recurrences.
+For Theorem~\ref{thm:threshold} they verify both integer comparisons
+in Appendix~\ref{app:threshold}. A separate program recomputes these
+sums; it does not check Lean proofs. An earlier formal bound of
+\(\Up_k\le1.49999\) for \(k\ge149\) is not used in the proof of
+Theorem~\ref{thm:threshold}.
+
+Sihan Shen developed the mathematical proofs in collaboration with
+OpenAI's GPT-6.2 Astra and GPT-6.3 Astra. GPT-6.3 Astra wrote the
+English manuscript, and GPT-6.2 Sol produced the Lean formalization
+code. AI tools also assisted with the computational checks and internal
+review. These checks do not constitute external peer review.
+Sihan Shen is the sole author and is responsible for the contents of
+this work.

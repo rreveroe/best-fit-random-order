@@ -1,0 +1,102 @@
+\section{The two permutation peaks}\label{app:threshold}
+
+\subsection{Comparison by leading sums}\label{app:batch-major}
+
+We justify the weak majorization step in Section~\ref{sec:threshold}.
+For a list \(v\) let \(f(v)=\E\mathcal M(v)\), where the expectation is
+over uniform permutations of its labels. This function is symmetric,
+nondecreasing in each coordinate and convex: for each order the peak
+is a maximum of linear forms with nonnegative coefficients. Here is a
+direct argument that leading sums suffice, even for unequal totals.
+
+For each permutation choose a prefix attaining the maximum for \(v\),
+taking the shortest in case of ties. Let \(b_i\) be the fraction of
+permutations in which this prefix contains label \(i\). Then
+\[
+ f(v)=\sum_i b_i v_i,\qquad f(z)\ge\sum_i b_i z_i
+\]
+for every list \(z\) of the same length: on \(z\) we could use the same
+prefixes. Relabel so that \(b_1\ge\cdots\ge b_N\ge b_{N+1}=0\). If
+\(v'\) weakly majorizes \(v\), take \(z\) to be \(v'\) sorted in decreasing
+order. The first \(i\) entries of \(v\) in this labelling have sum at
+most \(P_i(v)\), even though we sorted the coefficients rather than the
+scores. Summation by parts gives
+\[
+ f(v)\le\sum_{i=1}^N(b_i-b_{i+1})P_i(v)
+ \le\sum_{i=1}^N(b_i-b_{i+1})P_i(v')=\sum_i b_i z_i\le f(v').
+\]
+The last inequality uses symmetry. Appending labelled zeros does not
+change \(f\): deleting them recovers a uniform order of the original
+labels and merely removes repetitions of prefix sums. Increasing one
+entry by \(\varepsilon\ge0\) increases each peak by at most \(\varepsilon\),
+since each prefix contains the entry at most once.
+
+\subsection{Integer evaluation of the means}\label{app:batch-sums}
+
+The comparison lists themselves have no padding in this calculation.
+Consider \(a,b,c\) copies of scores \(d,2,-2\), respectively, with
+\(m=a+b+c\). Distinguish all copies. By the Hunt--Dyson identity
+\eqref{eq:peak-sum}, each nonempty subset of \(r\) labels contributes
+the positive part of its sum divided by \(r\binom mr\) to the mean peak:
+the first \(r\) labels form a uniform subset. Write \(i,j,\ell\) for the
+three counts selected and \(r=i+j+\ell\). Since
+\(m!/(r\binom mr)=(r-1)!(m-r)!\), the mean is \(P/m!\), where
+\begin{equation}\label{eq:batch-integer}
+ P=\sum_{\substack{0\le i\le a,\ 0\le j\le b,\ 0\le\ell\le c\\
+                    di+2j>2\ell}}
+ \binom ai\binom bj\binom c\ell
+ (di+2j-2\ell)(r-1)!(m-r)! .
+\end{equation}
+The strict test implies \(r\ge1\). It discards exactly the zero
+contributions, including the empty selection.
+
+For reproducibility, the following integer loop evaluates both
+comparisons. Initialize \(P=0\) and the count \(t=0\) for each list.
+Use \((d,a,b,c)=(3,13,78,86)\) for \(L\) and \((4,13,72,91)\) for \(H\).
+Loop endpoints are inclusive; an empty range makes no contribution.
+
+\begin{quote}\small
+For \(i=0,\ldots,a\) and \(j=0,\ldots,b\), set \(h=di+2j\).\\
+\hspace*{1em}For \(\ell=0,\ldots,\min\{c,\lfloor(h-1)/2\rfloor\}\):\\
+\hspace*{2em}Set \(r=i+j+\ell\) and increase \(t\) by one.\\
+\hspace*{2em}Add \(\binom ai\binom bj\binom c\ell(h-2\ell)(r-1)!(m-r)!\) to \(P\).
+\end{quote}
+
+For \(L\) and \(H\) respectively, the counts are \(54{,}002\) and
+\(50{,}044\). To give short integer checks on the totals, the quotients
+on division of \(10^6 P\) by \(m!\), rounded down, are respectively
+\(32{,}030{,}989\) and \(25{,}944{,}279\). In particular
+\[
+ 25P_L\le801\cdot177!,\qquad P_H\le26\cdot176!,
+\]
+which are the tests for Table~\ref{tab:decks}. Equivalently one can
+accumulate the binomial-weighted scores separately for each \(r\)
+and multiply by the factorials only once per cardinality. The formal
+certificates group these cardinalities into 45 and 44 contiguous
+blocks, respectively. Neither the loop nor the certificates require
+sampling permutations.
+
+\subsection{Rounding the batch size}\label{app:round-batch}
+
+In the small case of Section~\ref{sec:threshold} the quantity to bound is
+\[
+ sC+\varepsilon=\frac{494}{k}+
+ \pos{\frac{52(j+D)}{k}-10},\qquad
+ j=\left\lfloor\frac{k-1}{6}\right\rfloor,\quad
+ D\le\left\lfloor\frac{2k-1}{41}\right\rfloor.
+\]
+Taking the largest allowed \(D\) gives the following bounds for the first
+seven optima, in order from 78 through 84:
+\[
+ \frac{19}{3},\quad \frac{536}{79},\quad \frac{263}{40},\quad
+ \frac{172}{27},\quad \frac{253}{41},\quad \frac{548}{83},\quad
+ \frac{269}{42}.
+\]
+For \(k\ge85\), use \(j\le(k-1)/6\) and \(D<2k/41\) to obtain
+\[
+ sC+\varepsilon\le
+ \max\left\{\frac{494}{k},\,
+ \frac{52}{6}+\frac{104}{41}-10+\frac{494-52/6}{k}\right\}.
+\]
+Both entries decrease with \(k\). Their maximum at 85 is \(24092/3485\),
+which, like each of the seven bounds above, is less than \(173/25\).

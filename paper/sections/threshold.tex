@@ -1,0 +1,341 @@
+\clearpage
+\section{An explicit threshold at \ThresholdOpt\space bins}\label{sec:threshold}
+
+\begin{theorem}\label{thm:threshold}
+For every integer \(k\ge\ThresholdOpt\),
+\[
+ \Up_k\le\ThresholdFraction=\ThresholdRatio.
+\]
+\end{theorem}
+
+Even with zero prefix maximum, the bound in~\eqref{eq:clip} leaves
+a whole bin to pay for. When the price shortfall is large, it can
+pay this bill. Otherwise we pick a batch of medium items before the
+shuffle and waive their price in the suffix. The cut must now protect
+against any member of the batch opening a bin. We show that the cost
+of this protection and the loss from batch members arriving too early
+can be charged to the \emph{same} prefix maximum. Two fixed lists of
+scores suffice to bound its mean for all \(k\ge\ThresholdOpt\).
+
+\subsection{The shortfall and the batch}
+
+Fix an instance of optimum \(k\ge\ThresholdOpt\) and an optimal packing.
+Use the prices of Section~\ref{sec:prices} with \(q=1/4\). Call the items
+in \((1/4,1/2]\) \emph{marks}. Count price in half units and bin cost in
+sixths, writing
+\[
+ p_i=2w_{1/4}(x_i),\qquad D=3k-\sum_i p_i=2\Delta,\qquad Z=6B-9k.
+\]
+Thus \(D\) is a nonnegative integer. In the chosen packing it is the sum
+over bins of their deficits, three minus the price in half units.
+
+If \(41D\ge2k\), take \(p=1/41\) in~\eqref{eq:clip}. Then \(pk\le\Delta\)
+and \(p\le3/100\), so Lemma~\ref{lem:drift} gives
+\[
+ \E B\le(3/2-1/41)k+1+\frac{1/4+1/(6\cdot41)}{1/3-2/41}
+       =(3/2-1/41)k+1+25/28.
+\]
+The difference between \((3/2-1/20000)k\) and this last bound increases
+with \(k\) and is \(16307/2870000>0\) at \(k=78\).
+
+Assume henceforth that \(41D<2k\). At most \(k\) items are large, so
+at least \(k-D\) are marks. In particular we can take the first
+\[
+ J=\lceil k/6\rceil
+\]
+marks in order of increasing size, breaking ties by label. Denote this
+batch by \(A\), its largest size by \(x\), and put \(j=J-1\). At most \(j\)
+marks in the entire instance are strictly smaller than \(x\). Neither the
+batch nor the charges below use arrival information. At \(k=78\) the
+batch contains 13 marks, worth 39 sixths of a bin. We shall keep this
+credit fixed by rescaling the account for larger \(k\).
+
+\subsection{A last cut with waived prices}
+
+Call a placement \emph{low} if the prior load of the destination is at
+most \(1/2\), including an opening. Cut just after the last low placement
+of a free item or a member of \(A\). If there is none, use the empty cut.
+Write \(T\) for the set of labels in the prefix through the cut, and set
+\(a_i=8x_i-3p_i\). The following accounting works for any subset of marks
+in place of \(A\).
+
+\begin{lemma}\label{lem:subset-cut}
+At a nonempty cut let \(L_0\) be the sum of \((6-8v)_+\) over the loads
+\(v\) of old bins other than the destination. Then
+\begin{equation}\label{eq:subset-cut}
+ Z+3J\le \sum_{i\in T}a_i-3D+3|A\cap T|+
+ \begin{cases}
+ 6 & \text{at a free item},\\
+ 5+L_0 & \text{at a batch member}.
+ \end{cases}
+\end{equation}
+At an empty cut, \(Z+3J\le3-3D\).
+\end{lemma}
+\begin{proof}
+Allow eight times the prefix volume and, in the suffix, \(3p_i\) per
+item outside \(A\) and nothing for members of \(A\). Together these give
+\[
+ 9k-3D+\sum_{i\in T}a_i-3(J-|A\cap T|).
+\]
+A new bin costs six. A large opener pays six. A mark opening a bin
+pays three, and its second receipt, if any, pays at least three: both
+placements are low and hence neither item is free or in \(A\). At most
+one bin opened by a mark remains a singleton by
+Lemma~\ref{lem:separation}. This
+proves the empty-cut assertion.
+
+At a nonempty cut of size \(y\), every other old bin has load greater
+than \(1-y\): on an opening it rejected the item, and otherwise it was
+strictly fuller than the destination before the placement and BF would
+have preferred it. Thus \(L_0=0\) for a free cut. Let \(z\) be the load of
+the destination just after the cut. If \(z\le1/2\), a later mark cannot
+open a bin until the destination has received another item. Its first
+such receipt is low and pays at least three, enough for the possible
+new singleton. Without a later mark opening there is no unpaid
+singleton. The extra cost for the destination and the new bins is therefore
+at most \(6-8z\) if \(z\le1/2\), and at most \(9-8z\) otherwise. Both
+bounds are at most six, and at most five when \(y>1/4\).
+\end{proof}
+
+\subsection{One charge schedule for the whole batch}
+
+Suppose the cut item is a member of \(A\) of size \(y\le x\). Every other
+old bin has load strictly greater than \(1-y\ge1-x\). We use the level
+\(1-x\) from the outset, even if \(y\) is much smaller. This lets us
+charge the same labels at the same rates whichever member causes the
+cut. We need no monotonicity of the rates as the size changes.
+
+Call such an old bin \emph{light} if its load is at most \(3/4\). Only
+light bins can contribute to \(L_0\), each by at most \(c=8x-2\).
+Except possibly for the earliest opened light bin, each began with a
+large item or with two marks as its first two receipts. Indeed, an
+earlier light bin could always have taken a free opener. If a later
+bin opened with a mark, the earlier one rejected it and was already
+more than half full. It would have been preferred to the lone mark
+for a free second receipt. A second item must exist since the
+load now exceeds \(1/2\), and it cannot be large. A large item and a
+mark, or three marks, would exceed \(3/4\). Thus only free items follow
+the initial large item or pair of marks, which we call the \emph{core}.
+
+Among the light bins other than the earliest, at most one began with
+a core of load at most \(1-x\) and later crossed that level. Any such
+crossing is caused by a free item. At a second crossing the first bin would still
+have load at most \(3/4\) and be strictly fuller than the bin about to
+cross. It could take the free item causing the crossing, contrary to BF.
+The two possible exceptions cost at most \(2c\); all other cores exceed
+\(1-x\) and use disjoint labels in \(T\).
+
+\begin{table}[ht]
+\centering
+\caption{Common charges at batch maximum \(x\), with \(c=8x-2\).
+The allowance \(e\) covers both exceptions; \(F\) bounds all fees on the
+input, including fees not used at the cut.}\label{tab:fees}
+\begin{tabular}{lccc}
+\toprule
+Case & Range of \(c\) & \(e\) & \(F\)\\
+\midrule
+Small & \((0,2/3]\) & \(4/3\) & \(2(k+j+D)/3\)\\
+Middle & \((2/3,1]\) & \(2\) & \((k+5j)/3+D\)\\
+Large & \((1,2]\) & \(4\) & \(3j+2D\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We assign a nonnegative fee \(g_i\) to every label. Free items pay
+nothing. A large item of size \(v>1-x\) pays \((6-8v)_+\le c\); all other
+large items pay nothing. This covers the shortfall of a large core.
+We give the rule for marks next, proving at the same time the bounds
+\(\sum_i g_i\le F\) in Table~\ref{tab:fees}.
+
+\paragraph{Small case: \(x\le1/3\).}
+A mark of size \(v>(1-x)/2\) pays \(\min\{c,4-8v\}\); other marks pay
+nothing. One member of every pair core above \(1-x\) qualifies. Its fee
+suffices since the shortfall is at most \(c\) and its partner exceeds
+\(1/4\). An optimal bin cannot contain both a qualifying large item and a
+qualifying mark, or three qualifying marks, since \(3(1-x)/2\ge1\).
+With two qualifying marks a third must be smaller than \(x\); without a
+third the bin has deficit at least one. Thus at most \(k+j+D\) labels
+qualify and each pays at most \(2/3\).
+
+\paragraph{Middle and large cases: \(x>1/3\).}
+A mark of size \(v\) pays \(\min\{c,(3-8v)_+\}\). For a pair of sizes
+\(v,v'\), the shortfall is at most \((3-8v)_++(3-8v')_+\) and, if the
+core exceeds \(1-x\), also at most \(c\). Truncating each fee at \(c\)
+therefore leaves enough.
+
+A qualifying large item shares its optimal bin with a mark smaller
+than \(x\) or the bin has positive deficit. There are at most \(j+D\)
+such large items. At most \(k+j+D\) marks have size at least \(x\): two
+in a bin preclude a large item and require either a smaller third mark
+or a deficit. For \(c\le1\), each mark of size at least \(x\) pays at most
+\(1-c\). The total fees are at most
+\[
+ c(2j+D)+(1-c)(k+j+D)\le(k+5j)/3+D,
+\]
+since \(j\le k\) and \(c\ge2/3\). For \(c>1\), only marks smaller than
+\(x\) can pay, at most one each. The qualifying large items pay at most
+two each, giving \(3j+2D\).
+
+In particular \(L_0\le e+\sum_{i\in T}g_i\) at any batch cut. Since
+\(C=5+e\ge6\), all three cases of Lemma~\ref{lem:subset-cut} give
+\begin{equation}\label{eq:fixed-fee}
+ Z+3J\le C+\sum_{i\in T}(a_i+g_i)-3D+3|A\cap T|.
+\end{equation}
+
+\subsection{Projecting a prefix and scaling its scores}
+
+We now absorb the deficit into the scores. Add five auxiliary labels
+per optimal bin. For an augmented set \(Q\) of labels let \(Q_0\) denote
+its real labels. The auxiliary labels will never be packed.
+
+\begin{lemma}\label{lem:fee-weights}
+There is a fixed list \(w\) on the augmented labels with
+\begin{equation}\label{eq:fee-support}
+ \sum_{i\in Q_0}(a_i+g_i)-3D\le\sum_{i\in Q}w_i
+ \quad\text{for every }Q,\qquad
+ |w_i|\le2,\quad \sum_i(w_i)_+\le2k,\quad \sum_i w_i\le-k+F.
+\end{equation}
+Every batch member has score at most one, and in the small case at
+most zero.
+\end{lemma}
+\begin{proof}
+In one optimal bin of deficit \(\delta\) and total fee \(g\), start with
+\(a_i+g_i\) on its real labels. Put twice the unused volume on each of
+four auxiliary labels. The sum is \(-1+3\delta+g\). Let \(H_0\) be the
+sum of the magnitudes of the negative scores at this stage.
+
+We have \(H_0+g\le3\). Indeed before fees each negative part is at most
+\(p_i\). For a large item the fee cancels at most its negative part;
+the same holds for a mark outside the small case. In the small case a
+qualifying mark of size \(v\) has \(8v-3>-c/2\); adding \(c\) makes this
+positive and adding \(4-8v\) gives one. Its negative part after charging
+is zero and its fee is at most \(2/3\). Thus for every item the remaining
+negative part plus the fee is at most its price in half units. These
+prices sum to at most three.
+
+Deduct \(3\delta\) from the positive scores, reducing them no further
+than zero. Put any unspent deduction as a negative score on the fifth
+auxiliary label, otherwise giving it zero. If there is a remainder,
+all positive scores have vanished. Since the final sum is
+\(-1+g\ge-1\), this new negative score has magnitude at most one. The remaining positive mass is \((H_0-1+g)_+\le2\).
+All scores are in \([-2,2]\), and a mark has score at most one. Indeed,
+a mark of size \(v\) starts with \(8v-3\le1\); in the only case where
+a fee can raise its score above zero, the cap \(4-8v\) keeps it at most one. In the
+small case the batch marks have size at most \(x\le(1-x)/2\), so incur
+no fee and have nonpositive scores. Over all bins the initial additions
+were nonnegative and the deductions total exactly \(3D\). No subset can
+lose more, proving~\eqref{eq:fee-support}.
+\end{proof}
+
+Fix any permutation \(\sigma\) of the augmented labels. Delete the
+auxiliary labels and run BF in the resulting real order. The prefix
+ending at the cut item in \(\sigma\) projects to exactly \(T\); for the
+empty cut use the empty prefix. Apply~\eqref{eq:fee-support} to this
+prefix. It contains exactly \(|A\cap T|\) batch members, so the \emph{same}
+prefix accounts for both sums in~\eqref{eq:fixed-fee}. Writing
+\(\mathcal M_\sigma\) for the largest prefix sum including zero, we get
+\begin{equation}\label{eq:batch-peak}
+ Z+3J\le C+\mathcal M_\sigma(w+3\ind_A).
+\end{equation}
+Only real batch labels get the increment. The deduction \(3D\) has
+already been used. For uniform \(\sigma\) the real order is uniform by
+Lemma~\ref{lem:projection}, with no conditioning on the cut.
+
+To compare all optima with the same two lists, scale the scores by
+\(s=78/k\). We would like the batch to contribute exactly \(39\), its
+scaled increment if \(J=k/6\). Set
+\[
+ \beta=39/J,\qquad u=sw+\beta\ind_A.
+\]
+Since \(sJ\ge13\), reducing \(3s\) to \(\beta\) loses at most
+\((3s-\beta)J=3sJ-39\) on any prefix. This cancels the excess on the
+left of~\eqref{eq:batch-peak}, giving, still on each order,
+\begin{equation}\label{eq:scaled-cut}
+ sZ\le sC-39+\mathcal M_\sigma(u).
+\end{equation}
+The scaling changes neither the input nor its optimal packing.
+
+\subsection{Two fixed comparisons}
+
+For a list \(v\) let \(P_i(v)\) be the sum of its \(i\) largest entries.
+If two lists have the same length and \(P_i(v)\le P_i(v')\) for every
+\(i\), we say \(v'\) weakly majorizes \(v\). Equality of totals is not
+required. Then \(\E\mathcal M(v)\le\E\mathcal M(v')\); appending labelled
+zeros leaves either mean unchanged. Appendix~\ref{app:threshold} proves
+these facts and computes the two mean bounds in Table~\ref{tab:decks}.
+
+\begin{table}[ht]
+\centering
+\caption{The two comparison lists. Each column headed by a score gives
+its multiplicity. The final column bounds the mean maximum of the
+prefix sums in a uniform permutation.}\label{tab:decks}
+\begin{tabular}{lrrrrrrc}
+\toprule
+List & \(4\) & \(3\) & \(2\) & \(-2\) & Length & Sum & Mean bound\\
+\midrule
+\(L\) & 0 & 13 & 78 & 86 & 177 & 23 & \(801/25\)\\
+\(H\) & 13 & 0 & 72 & 91 & 176 & 14 & \(26\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Pad both lists with zeros to length \(N=n+5k\). Since \(s\le1\), each
+entry of \(u\) is at least \(-2\). By~\eqref{eq:fee-support} its positive
+mass is at most \(2sk+39=195\), and its total is at most \(-39+sF\).
+In particular, by bounding the sum of the omitted entries from below,
+\begin{equation}\label{eq:batch-tail}
+ P_i(u)\le\min\{195,-39+sF+2(N-i)\}.
+\end{equation}
+To control short prefixes of the sorted list, suppose \(a\) of the
+\(i\) largest entries belong to \(A\).
+
+\paragraph{Small case.}
+Here \(P_i(u)\le2si+(\beta-2s)a\). This is at most \(3i\) since
+\(\beta\le3s\). It is also at most \(2i+13\): if the coefficient of
+\(a\) is positive use \(a\le J\) and \(39-2sJ\le13\), and otherwise drop
+that term. By Table~\ref{tab:fees},
+\[
+ -39+sF=13+52(j+D)/k\le23+\varepsilon,\qquad
+ \varepsilon=\pos{52(j+D)/k-10}.
+\]
+The sorted list \(L\) has initial slopes three and two, a plateau at
+195 and a final slope of minus two. Thus
+\[
+ P_i(L)=\min\{3i,2i+13,195,23+2(N-i)\}.
+\]
+By~\eqref{eq:batch-tail}, \(P_i(u)\le P_i(L)+\varepsilon\). Increasing
+one of the threes by \(\varepsilon\) adds exactly this amount to every
+nonempty leading sum of the sorted list, but at most this amount to
+any permutation peak. Hence
+\(\E\mathcal M(u)\le801/25+\varepsilon\).
+
+\paragraph{Middle and large cases.}
+Now \(P_i(u)\le2si+(\beta-s)a\), at most both \(4i\) and \(2i+26\) by
+the same argument, using \(39-sJ\le26\). Since \(j<k/6\) and \(D<2k/41\),
+Table~\ref{tab:fees} bounds \(-39+sF\) from above by
+\[
+ -39+26+130/6+156/41\quad\text{or}\quad -39+39+312/41,
+\]
+respectively. Both are less than 14. Thus
+\[
+ P_i(u)\le\min\{4i,2i+26,196,14+2(N-i)\}=P_i(H),
+\]
+and \(\E\mathcal M(u)\le26\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:threshold}]
+It remains to average~\eqref{eq:scaled-cut} in the branch \(41D<2k\).
+In the small case \(sC=494/k\) and
+\(sC+\varepsilon\le173/25\) by Section~\ref{app:round-batch}.
+In the other cases \(sC\le9\). Consequently
+\[
+ s\E Z\le
+ \begin{cases}
+ (173+801)/25-39=-1/25 & \text{in the small case},\\
+ 9+26-39=-4 & \text{otherwise}.
+ \end{cases}
+\]
+Both bounds are below \(-117/5000=-6\cdot78/20000\). Since \(sk=78\),
+we obtain \(\E B/k=3/2+\E Z/(6k)\le\ThresholdRatio\). Together with the
+large-shortfall estimate this holds for every instance of the given
+optimum. Taking the supremum within that layer proves the claim.
+\end{proof}

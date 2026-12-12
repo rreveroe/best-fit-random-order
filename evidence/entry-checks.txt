@@ -1,0 +1,30 @@
+BFAbsolute.Cert.TailRows.bands149 : BFAbsolute.Cert.CellArithmetic.AllRowsOK
+'BFAbsolute.Cert.TailRows.bands149' depends on axioms: [propext, Classical.choice, Quot.sound]
+BFAbsolute.up_from_149 (k : ℕ) (hk : 149 ≤ k) : BFShared.Up k ≤ 149999 / 100000
+'BFAbsolute.up_from_149' depends on axioms: [propext, Classical.choice, Quot.sound]
+BFAbsolute.global_upper : BFShared.R ≤ 34 / 21
+'BFAbsolute.global_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BFAsymptotic.expected_bins_uniform_upper : ∀ (I : BFShared.Instance),
+  BFShared.expectedBins I ≤ 4 / 3 * ↑(BFShared.opt I) + 8000 * ↑(BFShared.opt I) ^ (9 / 10)
+'BFAsymptotic.expected_bins_uniform_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+BFAsymptotic.upper : BFShared.rhoInf ≤ 4 / 3
+'BFAsymptotic.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+BFAsymptotic.lower_strict : 7 / 6 < BFShared.rhoInf
+'BFAsymptotic.lower_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# Above: earlier absolute and asymptotic entry checks.
+# Below: separate incremental audit of BFAbsolute.Rank78 (reused objects).
+# Selected output from Deterministic.lean: table checks, theorem type and axioms.
+BFAbsolute.Rank78.FixedBatchCertificate.small_sum :
+  BFAbsolute.Rank78.FixedBatch.RangeSum BFAbsolute.Rank78.FixedBatch.smallTable 1 177
+    BFAbsolute.Rank78.FixedBatchCertificate.small_value
+BFAbsolute.Rank78.FixedBatchCertificate.high_sum :
+  BFAbsolute.Rank78.FixedBatch.RangeSum BFAbsolute.Rank78.FixedBatch.highTable 1 176
+    BFAbsolute.Rank78.FixedBatchCertificate.high_value
+BFAbsolute.Rank78.FixedBatchCertificate.small_bound :
+  25 * BFAbsolute.Rank78.FixedBatchCertificate.small_value ≤ 801 * Nat.factorial 177
+BFAbsolute.Rank78.FixedBatchCertificate.high_bound :
+  BFAbsolute.Rank78.FixedBatchCertificate.high_value ≤ 26 * Nat.factorial 176
+BFAbsolute.Rank78.up_from_78 : ∀ (k : ℕ), 78 ≤ k → BFShared.Up k ≤ 29999 / 20000
+'BFAbsolute.Rank78.up_from_78' depends on axioms: [propext, Classical.choice, Quot.sound]
