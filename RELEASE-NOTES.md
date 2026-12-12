@@ -1,6 +1,6 @@
 # Manuscript and artifact notes
 
-The [manuscript](paper/main.pdf) is unrefereed. These notes describe a local candidate, not a publication announcement.
+The [manuscript](paper/main.pdf) is unrefereed. The [three-page summary](RESEARCH-SUMMARY.pdf) introduces its four results. The repository may change; cite a specific revision. The provisional follow-up bounds in the README are outside the scope of the manuscript and the audits described here.
 
 ## Results
 

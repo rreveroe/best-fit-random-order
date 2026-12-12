@@ -1,0 +1,88 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage[margin=25mm,top=24mm,bottom=24mm]{geometry}
+\usepackage{microtype}
+\definecolor{sea}{RGB}{19,77,93}
+\definecolor{mute}{RGB}{69,88,99}
+\pdfinfo{/Title (Best Fit bin packing in random order: research summary) /Subject (A guide to four bounds and their proofs)}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\pagestyle{empty}
+\newcommand{\head}[3]{\noindent\textcolor{sea}{\sffamily\bfseries RANDOM-ORDER BIN PACKING}\hfill\textcolor{mute}{\sffamily #1\quad /\quad 03}\par\vspace{-5pt}\textcolor{sea}{\rule{\linewidth}{1pt}}\par\vspace{5pt}{\LARGE\bfseries #2\par}\textcolor{mute}{\sffamily #3}\par\vspace{5pt}}
+\newcommand{\topic}[1]{\par\vspace{5pt}{\large\bfseries\color{sea} #1}\par\nopagebreak}
+\newcommand{\foot}[1]{\vfill\textcolor{sea}{\rule{\linewidth}{0.5pt}}\par{\small\color{mute}#1\par}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Up}{\mathrm{Up}}
+\begin{document}
+\head{01}{How much does shuffling help Best Fit?}{Research summary\quad /\quad The model and the four results}
+Best Fit puts an arriving item into the fullest bin that can take it. If no bin can, it opens one. A uniform shuffle removes an adversary's control of the order, yet even a nearly certain loss of half the optimum is possible. The key question is whether that loss persists as the optimum grows.
+
+\topic{A bad shuffle with just two optimal bins}
+In an example of Nikoleit, Anand, Naredla and R\"oglin, take \(m\) items of size \(1/m\) and \(m+1\) of size \(1/(m+1)\). Packing each type separately fills two bins. Best Fit puts the first \(m\) arrivals together. With probability tending to one, they include both types.
+
+A mixed bin cannot be full: if \(a/m+b/(m+1)=1\), then \(m\) divides \(a\). With total volume two, a mixed first bin forces a third bin. Four bins are impossible because the final loads of any two bins sum to more than one. Thus the expected ratio tends to \(3/2\), even though the offline optimum stays at two.
+
+\topic{Separate the scales before taking the worst case}
+Fix a finite nonempty instance of real sizes in \((0,1]\). Shuffle its labels uniformly, distinguishing equal sizes. Bins have capacity one; exact fits are allowed and ties go to the earliest bin opened. Let \(B\) count the bins used from empty and \(k\) be the offline optimum. Write
+\[
+ \Up_k=\sup_{I:\,\mathrm{OPT}(I)=k}\frac{\E B}{k},\qquad
+ R=\sup_{k\ge1}\Up_k,\qquad \rho_\infty=\limsup_{k\to\infty}\Up_k.
+\]
+There is no cap on the number of items at fixed \(k\). Each expectation is taken before the supremum. The manuscript proves:
+
+\begin{center}\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{@{}lll@{}}\toprule
+Question & Bound & Theorem\\\midrule
+Growing optima & \(\rho_\infty\le 4/3\) & 1.1\\
+A fixed family of hard instances & \(7/6<\rho_\infty\) & 1.2\\
+Explicit finite threshold & \(\Up_k\le1.49995\) for every \(k\ge78\) & 8.1\\
+All positive optima & \(R\le34/21\), without an additive term & 9.1\\\bottomrule
+\end{tabular}\end{center}
+Since \(\Up_2=3/2\), the absolute ratio is the maximum of the first 77 layer suprema. This does not make the input space finite. It also does not establish that any instance attains the maximum.
+\foot{Companion to \emph{Absolute, Finite-Size, and Asymptotic Bounds for Best Fit Bin Packing in Random Order}. The paper is unrefereed. Section and theorem numbers refer to the 57-page manuscript.}
+\newpage
+\head{02}{Two ways to study growing optima}{Sections 3--6\quad /\quad A uniform upper bound and a replicated lower-bound family}
+\topic{Upper bound: who pays for the bins already open?}
+If an item of size at most \(1/4\) opens a bin, every earlier bin is more than three quarters full. Volume can pay for these bins at a rate of \(4/3\). But cutting the run there and starting over would discard the actual gaps that guide every subsequent Best Fit decision.
+
+The proof measures progress by items larger than \(1/4\), called the core. It divides the core arrivals into blocks. At a block boundary, either few old bins have at least a quarter of their space free, or many have similar amounts of free space. In the first case, few bins escape the volume charge. In the second, an untouched bin in a suitable group limits where small arrivals can go. A matching argument bounds new openings from the actual initial loads, without charging once for every old bin.
+
+For intuition, let \(\lambda\) denote the fraction of core arrivals assigned to the prefix. With total volume \(V\) and core set \(J\), the leading costs take the form
+\[
+ \tfrac43\lambda V+\tfrac{13}{10}(1-\lambda)\mathrm{OPT}(J)\le\tfrac43 k.
+\]
+The fractions are complementary. Charging the two parts their separate offline optima would lose this property. The proof controls errors over all possible suffixes before selecting a cut. It never assumes that a suffix chosen after seeing the run is a fresh shuffle. The resulting bound is uniform: \(\E B\le 4k/3+8000k^{9/10}\).
+
+\topic{Lower bound: when does the past cease to matter?}
+Repeating the two-bin example need not repeat its losses. A later copy can fill an earlier gap. Instead, the paper constructs a batch of 5,888 items in 516 sizes. Its offline packing fills 1,792 bins exactly. Volume therefore certifies optimality for every number of copies.
+
+First draw types independently in the batch proportions. A bin becomes irrelevant once its remaining space is smaller than every possible item. Let \(T\) count arrivals until the first positive return to no usable bins and \(G\) count openings in that cycle. The offline cost per item is \(7/23\), so the target opening rate is \((7/6)(7/23)=49/138\). The proof establishes
+\[
+ \E\bigl[G-(49/138)T\bigr]>258979/10^{11},\qquad \E(1.01)^T<\infty.
+\]
+The first margin is a gain per cycle, not a ratio increment. A stopped statistic has degree at most 21 in the reciprocal layer count, so 22 exact values suffice for interpolation. A separate bound pays for the unfinished cycle. Concentration then permits conditioning on the prescribed type counts, giving the claimed limit for the shuffled copies.
+\foot{The construction gives one sequence of optima, \(1792m\). It does not prove that the sequence of layer suprema converges. Appendices A--D give the error estimates and finite witnesses.}
+\newpage
+\head{03}{Why a separate finite-size proof is needed}{Sections 7--10\quad /\quad Two permutation peaks and a small-optimum obstruction}
+The uniform asymptotic estimate first beats \(3k/2\) when \(k>48000^{10}\). Proving an improvement at 78 takes a different argument. The proof keeps track of the particular bin receiving an item at a cut, where even a single opening matters.
+
+\topic{From an arbitrary input to two fixed lists}
+Charge price one for an item above \(1/2\), half for a mark in \((1/4,1/2]\), and zero otherwise. An optimal bin carries price at most \(3/2\). A large price deficit already pays for the error in a prefix estimate. Otherwise, select the \(\lceil k/6\rceil\) smallest marks before shuffling, breaking ties by label. Waive their price after the cut.
+
+Cut after the last time a zero-price item or a selected mark enters a bin whose previous load is at most half, counting openings. Use the empty prefix if this never happens. A common charge schedule based on the largest selected mark covers the shortfalls of light bins. The same prefix accounts for selected marks that arrived too early to save their price.
+
+After rescaling by \(78/k\), the cost is bounded using the maximum prefix sum, including the empty prefix, of a randomly permuted score list. The expected peak is symmetric, convex and coordinatewise increasing. Comparing sums of the largest entries reduces the calculation to two lists, with a controlled correction for the first:
+
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}clc@{}}\toprule
+List & Scores with multiplicities & Mean peak at most\\\midrule
+\(L\) & 13 threes, 78 twos, 86 negative twos & \(801/25\)\\
+\(H\) & 13 fours, 72 twos, 91 negative twos & \(26\)\\\bottomrule
+\end{tabular}\end{center}
+These are comparison scores, not item sizes. The Hunt--Dyson identity turns the two means into exact sums over subset counts. The resulting threshold is sufficient; the paper does not claim it is the earliest one.
+
+\topic{Where does 34/21 come from?}
+The absolute bound uses a separate argument. The estimate \(\E B\le3k/2+7/4\) suffices for \(k\ge15\). At \(k=6\), the deterministic bound of D\'osa and Sgall permits ten bins. Showing that at least \(2/7\) of orders avoid the tenth gives \(\E B/6\le(10-2/7)/6=34/21\). Separate comparisons handle the other small optima. Six is a bottleneck of this proof, not a proven worst case.
+\foot{Verification: \texttt{computation/verify.py} recomputes the two peak bounds. The four results have local incremental Lean audits, not a clean rebuild or external peer review. See \texttt{VERIFICATION.md} and the paper's final page for the role of AI. This summary was prepared with AI assistance.}
+\end{document}

@@ -1,13 +1,11 @@
-# Citing a version
+# Citing the manuscript and software
 
-Cite the specific version you used. Prefer a version-specific persistent identifier if one has been assigned. Otherwise give the repository URL and full commit, with `paper/main.pdf` for the manuscript. A branch name or a list of mathematical results does not uniquely identify a version.
+For the mathematical results, use the author and title printed on the [paper](paper/main.pdf). The manuscript is unrefereed. The [research summary](RESEARCH-SUMMARY.pdf) is a reading aid, not a separate paper. The work-in-progress section of the README is not part of the manuscript.
 
-Suggested format:
+For the accompanying software, cite the repository and the complete revision you inspected. In a checkout, run `git rev-parse HEAD` to obtain the revision. On GitHub, press y on a file page to get a permanent link to that version. Use the same revision for the paper, theorem map, Lean source tree, dependency locks and computation scripts.
 
-> Sihan Shen. Absolute, Finite-Size, and Asymptotic Bounds for Best Fit Bin Packing in Random Order. Unrefereed research manuscript. Version and version-specific locator.
+- Repository: https://github.com/rreveroe/best-fit-random-order
+- Manuscript: [Absolute, Finite-Size, and Asymptotic Bounds for Best Fit Bin Packing in Random Order](paper/main.pdf)
+- Software citation metadata: [CITATION.cff](CITATION.cff)
 
-The family name is Shen; the given name is Sihan. The affiliation is the School of Mathematical Sciences, Shanghai Jiao Tong University, Shanghai, China. Use the versioned arXiv identifier for the preprint once available, and cite the exact Git revision for the accompanying code. This candidate has no assigned publication date, DOI or arXiv identifier.
-
-For a proof, include the declaration, the same commit's `lean/` directory, toolchain and lockfile, and whether compiled dependencies were reused. For a calculation, include `computation/`, the command, Python version and whether you compared the Lean leaves with `--lean ../lean`. An audit of a later revision does not change the verification status of an earlier one.
-
-If a `SHA256SUMS` manifest accompanies the distribution, retain it with the version record. From the unpacked root, before building, run `sha256sum -c SHA256SUMS` with GNU coreutils. Use the version record to identify the manifest itself. A successful check matches listed bytes, not authorship, proof validity or the absence of additional files. Line-ending conversion or a local PDF rebuild can change the hashes.
+Before building, check the distribution from its root using `sha256sum -c SHA256SUMS` with GNU coreutils. The manifest covers the tracked files other than itself. This checks listed bytes, not the absence of extra files or the validity of proofs. Report the Lean version, the declaration checked and any use of precompiled objects.

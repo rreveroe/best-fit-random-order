@@ -1,33 +1,41 @@
-# Absolute, Finite-Size, and Asymptotic Bounds for Best Fit Bin Packing in Random Order
+# Best Fit bin packing in random order
 
-[Paper (PDF)](paper/main.pdf) · [TeX](paper/main.tex) · [Reading guide](READING.md) · [Lean sources](lean/) · [Reproduce Table 3](computation/README.md) · [Citation](CITATION.md)
+[Research summary · 3 pages](RESEARCH-SUMMARY.pdf) · [Paper · 57 pages](paper/main.pdf) · [Reading guide](READING.md) · [Lean proofs](THEOREM-TO-LEAN.md) · [Reproduce Table 3](computation/README.md) · [Citation](CITATION.md)
 
-Sihan Shen  
-School of Mathematical Sciences, Shanghai Jiao Tong University, Shanghai, China
+How much does a uniform shuffle help Best Fit? With only two optimal bins, the expected ratio can approach 3/2. With at least 78 optimal bins, it is at most 1.49995. As the optimum grows, even that bound leaves substantial room for improvement.
 
-Unrefereed research manuscript. All four main results have local incremental Lean audits. See the [verification record](VERIFICATION.md) for what was checked and which compiled dependencies were reused.
+## Results in the manuscript
 
-## How much does shuffling help Best Fit?
+Fix a nonempty finite list of real sizes in (0, 1]. Shuffle the labels uniformly, even when sizes coincide. Starting from empty, Best Fit puts each item into the fullest feasible unit bin, breaking ties by opening order. Exact fits count. It opens a new bin only if none fits.
 
-Fix a nonempty finite instance of real sizes in (0, 1] and shuffle the labels uniformly, even when sizes coincide. Best Fit starts empty and uses the fullest feasible unit bin, breaking ties by opening order. Exact fits count. It opens a bin only if none fits.
+Let k be the offline optimum and B the number of bins used. Write Up(k) for the supremum of E[B]/k over instances of optimum k. There is no bound on the number of items at fixed k.
 
-Write k for the offline optimum and B for the number of bins used. Let `Up k` be the supremum of the expected count divided by k over instances with that optimum. There is no bound on the number of items at fixed k.
-
-| Scale | Result | Paper |
+| Question | Bound | Paper |
 |---|---|---|
-| Absolute | The supremum over all positive layers is at most 34/21, without an additive term. | Theorem 9.1 |
-| Finite | For every integer k ≥ 78, `Up k` ≤ 29999/20000 = 1.49995. This is a sufficient threshold. | Theorem 8.1 |
-| Asymptotic upper | The limsup of `Up k` is at most 4/3. For every instance, \(\mathbb{E}B\le 4k/3+8000k^{9/10}\). | Theorem 1.1 |
-| Asymptotic lower | The limsup is strictly greater than 7/6. Replicating one fixed multiset gives a limiting expected ratio above 7/6. | Theorem 1.2 |
+| How bad can a shuffle be in expectation, at any scale? | R = sup Up(k) ≤ 34/21, with no additive term. | Theorem 9.1 |
+| When is the ratio uniformly below 3/2? | Up(k) ≤ 29999/20000 = 1.49995 for every k ≥ 78. This threshold is sufficient, not claimed to be minimal. | Theorem 8.1 |
+| How large can the limiting upper envelope be? | limsup Up(k) ≤ 4/3. Every instance satisfies `E[B] ≤ 4k/3 + 8000 k^(9/10)`. | Theorem 1.1 |
+| Can the asymptotic loss exceed one sixth? | Yes. Replicating one fixed multiset gives a limiting expected ratio strictly above 7/6. | Theorem 1.2 |
 
-## Where to start
+The [paper](paper/main.pdf) is an unrefereed research manuscript. The four bounds above have local incremental Lean audits. See [verification and AI assistance](VERIFICATION.md) for the scope of those checks and the proof objects reused.
 
-- For the arguments, read [Sections 1–2 and the route for your result](READING.md). Reading the paper requires no software beyond a PDF reader.
-- For Table 3, run `python -B verify.py` from `computation/` with Python 3.10 or newer (standard library only). This recomputes the mean peaks of comparison vectors L and H, not Best Fit runs. See the [finite witness guide](ARTIFACT-GUIDE.md) for Appendices D, F and G.
-- For the formal statements, start at [BFShared](lean/BFShared.lean), then use the [theorem map](THEOREM-TO-LEAN.md) and [explicit build targets](LEAN.md). The older theorem for k ≥ 149 is retained separately.
+## Work in progress — not part of the four results above
 
-[Verification scope and AI contributions](VERIFICATION.md) · [Version notes](RELEASE-NOTES.md)
+Internal follow-up arguments suggest the following stronger bounds. Their proofs and calculations are not included in this repository, and the Lean audits above do not cover them. These provisional claims may change; please do not cite them as results of the paper.
+
+- Absolute ratio: R ≤ 8/5.
+- Strict improvement over 3/2: Up(k) ≤ 1.49995 for every k ≥ 38.
+- Non-strict bound: Up(k) ≤ 3/2 for k ≤ 6 and for k ≥ 18. If confirmed, only k = 7 through 17 could give a ratio above 3/2.
+
+Whether R equals 3/2 and whether Up(k) converges remain open here. Updates will distinguish new arguments from results with published proofs and machine checks.
+
+## Reproduce or inspect the results
+
+- Start with the [summary](RESEARCH-SUMMARY.pdf) or follow one of three [reading routes](READING.md). The full title is “Absolute, Finite-Size, and Asymptotic Bounds for Best Fit Bin Packing in Random Order”.
+- From `computation/`, run `python -B verify.py` with Python 3.10 or newer. This recomputes the expected peaks of two comparison lists, not simulated Best Fit runs. See the [finite witness guide](ARTIFACT-GUIDE.md) for Appendices D, F and G.
+- For the formal statements, start at [BFShared](lean/BFShared.lean), then use the [theorem map](THEOREM-TO-LEAN.md) and [explicit build targets](LEAN.md). The earlier 149-bin theorem is separate.
+- For a reproducible snapshot, record the commit and check [SHA256SUMS](SHA256SUMS) before building. See the [version notes](RELEASE-NOTES.md).
 
 ## Licensing
 
-The original proof and computation code is available under Apache-2.0. The paper and its LaTeX sources are not covered by the software license. See [Licensing and scope](RIGHTS.md).
+The proof and computation code is licensed under Apache-2.0. The paper and its LaTeX sources are not covered by the software license. See [licensing and scope](RIGHTS.md) and [third-party notices](THIRD_PARTY_NOTICES.md).

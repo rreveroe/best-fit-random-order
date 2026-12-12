@@ -10,6 +10,10 @@ Start with the two-bin example in [Section 1](paper/sections/introduction.tex) a
 
 The two-bin example and Theorem 8.1 reduce the absolute supremum to the maximum of the first 77 layer suprema. Each layer still allows arbitrarily many items. Section 10 discusses what remains open; the manuscript does not assert convergence of the layers or an exact absolute ratio.
 
+## Build the research summary
+
+From the repository root, run `pdflatex -no-shell-escape -halt-on-error RESEARCH-SUMMARY.tex` in a writable copy with the same TeX installation. The three-page summary covers only the four results in the paper.
+
 ## Build the paper
 
 From `paper/` use a current TeX installation with pdfLaTeX, BibTeX, Latin Modern, AMS packages, mathtools, geometry, booktabs, TikZ, microtype, xcolor and url. No shell escape or external figures are needed. The source includes the bibliography database and the formatted bibliography. In a writable copy, run:
