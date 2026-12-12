@@ -1,6 +1,6 @@
 # Best Fit bin packing in random order
 
-[Research summary · 3 pages](RESEARCH-SUMMARY.pdf) · [Paper · 57 pages](paper/main.pdf) · [Reading guide](READING.md) · [Lean proofs](THEOREM-TO-LEAN.md) · [Reproduce Table 3](computation/README.md) · [Citation](CITATION.md)
+[Research summary](RESEARCH-SUMMARY.pdf) · [Paper](paper/main.pdf) · [Reading guide](READING.md) · [Lean proofs](THEOREM-TO-LEAN.md) · [Reproduce Table 3](computation/README.md) · [Citation](CITATION.md)
 
 How much does a uniform shuffle help Best Fit? With only two optimal bins, the expected ratio can approach 3/2. With at least 78 optimal bins, it is at most 1.49995. As the optimum grows, even that bound leaves substantial room for improvement.
 
