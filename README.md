@@ -25,13 +25,11 @@ The [paper](paper/main.pdf) is an unrefereed research manuscript. The four bound
 
 ## Work in progress — not part of the four results above
 
-Internal follow-up arguments suggest the following stronger bounds. Their proofs and calculations are not included in this repository, and the Lean audits above do not cover them. These provisional claims may change; please do not cite them as results of the paper.
+<strong>The absolute random-order ratio of Best Fit is exactly 3/2 (R = 3/2).</strong>
 
-- Absolute ratio: R ≤ 8/5.
-- Strict improvement over 3/2: Up(k) ≤ 1.49995 for every k ≥ 38.
-- Non-strict bound: Up(k) ≤ 3/2 for k ≤ 6 and for k ≥ 18. If confirmed, only k = 7 through 17 could give a ratio above 3/2.
+We have a candidate proof of the matching upper bound for every finite input. Work toward a Lean 4 formalization is underway: we are reorganizing the proof into lemmas and finite certificates. The proof is not yet included here, and the Lean audits above do not establish this equality.
 
-Whether R equals 3/2 and whether Up(k) converges remain open here. Updates will distinguish new arguments from results with published proofs and machine checks.
+A separate provisional bound gives Up(k) ≤ 1.49995 for every k ≥ 38. Whether Up(k) converges remains open. Neither follow-up claim is a result of the linked manuscript.
 
 ## Reproduce or inspect the results
 
